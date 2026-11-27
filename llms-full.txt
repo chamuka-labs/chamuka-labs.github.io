@@ -18,9 +18,9 @@ This file expands the brief catalogue in /llms.txt with each public repository's
 
 ## What we do
 
-- Products: AI-native products. The model is in the artefact, not a chat panel on the side.
+- Products: AI-native products. The model works inside the thing you are making, not in a chat panel on the side.
 - Applied research: engineering that puts methods into running systems.
-- Tools for agents: isolation, credentials, skills, and runtimes.
+- Tools for agents: sandboxes, credentials, skills and runners. Risky code runs in a VM, secrets stay in a vault, and API calls go through declared actions.
 
 ## Experiments
 
