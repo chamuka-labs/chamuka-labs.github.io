@@ -452,3 +452,8 @@ code { white-space: nowrap; }
 .section:last-of-type { padding-bottom: var(--section-gap); }
 .section-head, .group-head .section-head { margin-bottom: var(--head-gap); }
 .hire { margin-top: 0; border-top: 0; }
+
+/* Hire us divider: a 1px hairline centred in the existing gap; adds no height */
+#tools { padding-bottom: calc(var(--section-gap) / 2); }
+.hire { position: relative; padding-top: calc(var(--section-gap) / 2); }
+.hire::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--db-border); pointer-events: none; }
