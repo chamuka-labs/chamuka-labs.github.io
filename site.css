@@ -457,3 +457,14 @@ code { white-space: nowrap; }
 #tools { padding-bottom: calc(var(--section-gap) / 2); }
 .hire { position: relative; padding-top: calc(var(--section-gap) / 2); }
 .hire::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--db-border); pointer-events: none; }
+
+/* Even section gaps: slides share one height so no hidden space sits under a shorter slide,
+   and the hero's bottom rule is centred in its gap like the Hire us divider. */
+.carousel-track { align-items: stretch; }
+.slide { display: flex; flex-direction: column; }
+.slide .project-visual { flex: 1 1 auto; display: flex; flex-direction: column; }
+.slide .pv-frame { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.hero { padding-bottom: calc(var(--section-gap) / 2); }
+#what-we-do { padding-top: calc(var(--section-gap) / 2); }
+.hero { border-bottom: 0; position: relative; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--db-border); pointer-events: none; }
