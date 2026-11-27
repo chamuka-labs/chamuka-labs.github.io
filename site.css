@@ -460,3 +460,7 @@ code { white-space: nowrap; }
 .index-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .feature-tag { color: var(--db-accent-text); max-width: 14ch; }
 @media (max-width: 760px) { .index-strip { grid-template-columns: 1fr 1fr; } .index-strip li:nth-child(5) { border-left: 0; } }
+@media (max-width: 760px) {
+  #contact .actions .btn-primary { display: inline-block; text-align: center; padding: 14px var(--db-space-4); height: auto; min-height: 48px; letter-spacing: 0.04em; line-height: 1.4; }
+  #contact .actions .btn-primary .arrow { margin-left: 0.4em; }
+}

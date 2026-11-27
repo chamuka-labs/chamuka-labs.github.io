@@ -6,74 +6,88 @@ Software for people. Infrastructure for agents. We build AI-native products and 
 
 Website: https://chamuka-labs.github.io/
 Organization: https://github.com/chamuka-labs
-License: Apache-2.0
+License: Apache-2.0 (Plane's forked upstream crates are MIT AND Apache-2.0)
 Work and general: dev@chamuka.ai
 Security and conduct: security@chamuka.ai
 Brand system: Daybreak (https://github.com/chamuka-labs/chamuka-design)
 
-DrawIt is the lab's featured product: a visual workspace where people and AI agents create and refine diagrams together. From thoughts to form. Coming soon as open source. That line is DrawIt's only, never the lab's. There is no public repository yet.
+Work with us: we work with teams developing AI-native products, bringing agents into existing workflows, and solving hard engineering problems around agent execution and integration. Email dev@chamuka.ai.
 
-Work with us: we work with teams building AI-native products, bringing agents into existing workflows, and engineering agent execution and integration. Email dev@chamuka.ai.
-
-This file expands the brief catalogue in /llms.txt with each public repository's description and a short README summary. It does not invent features. Research means applied engineering only: no papers, benchmarks, or evaluation claims.
+This file expands /llms.txt with each public repository's description and a short README summary. It does not invent features.
 
 ## Featured product: DrawIt
 
-- DrawIt: AI-assisted visual design. A visual workspace where people and AI agents create and refine diagrams together; describe a diagram in chat, the agent builds it on the canvas, then you refine it by hand. Works with a local or a cloud agent. From thoughts to form. Status: coming soon as open source. Not public yet.
+- DrawIt: A visual workspace where people and AI agents create and refine diagrams together. AI-assisted visual design: describe a diagram in chat, the agent builds it on the canvas, then you refine it by hand; works with a local or a cloud agent. From thoughts to form. Status: coming soon as open source. No public repository yet.
 
 ## Agent infrastructure
+
+Agents need somewhere to run, a controlled way to access services, and secure access to the resources they use. Separate open-source projects, grouped by what they do.
 
 ### Vmette
 
 - Repository: https://github.com/chamuka-labs/chamuka-vmette
-- Description: Hardware-isolated microVM sandbox for running local AI agents on macOS.
-- Summary: Runs untrusted agent work in a hardware-isolated Linux VM on the local Mac, using Apple's Virtualization.framework rather than a container that shares the host kernel. Network is off until `--net`. Also exposed as an MCP server. Docs: https://chamuka-labs.github.io/chamuka-vmette/
+- Description: A hardware-isolated, disposable Linux VM for running coding agents on macOS.
+- Licence: Apache-2.0
+- Docs: https://chamuka-labs.github.io/chamuka-vmette/
+- Summary: Runs untrusted agent work in a hardware-isolated Linux VM on the local Mac, using Apple's Virtualization.framework rather than a container that shares the host kernel. Network is off until `--net`. Also exposed as an MCP server.
 
-### Conduit
+### Plane
 
-- Repository: https://github.com/chamuka-labs/chamuka-conduit
-- Description: Declarative action layer for AI agents over REST and MCP.
-- Summary: Turns third-party SaaS APIs into callable, schema-typed actions, discoverable as LLM tools and over an MCP server. A new integration is a set of declarative manifests, not a code change. Credential storage is delegated to CredVault.
-
-### CredVault
-
-- Repository: https://github.com/chamuka-labs/chamuka-credvault
-- Description: Multi-tenant credential vault for AI agent integrations.
-- Summary: Stores per-end-user OAuth tokens and API keys for many providers, encrypts them at rest, and keeps them valid across expiry, rotation, and revocation so a caller can request a valid access token for a user at a provider.
+- Repository: https://github.com/chamuka-labs/chamuka-plane
+- Description: Short-lived container sandboxes for agents, with tiered isolation.
+- Status: In development
+- Licence: Apache-2.0; forked upstream crates are MIT AND Apache-2.0
+- Summary: A hard fork of jamsocket/plane. Adds an in-sandbox HTTP daemon, an egress proxy, operator tooling, and OCI runtime images around the upstream controller, drone, and proxy.
 
 ### Agent Run
 
 - Repository: https://github.com/chamuka-labs/chamuka-agent-run
-- Description: Unattended runner for coding agents with rate-limit retry and verify-fix loops.
+- Description: An unattended runner for Claude Code sessions, with rate-limit retry and verify-fix loops.
+- Licence: Apache-2.0
 - Summary: A non-interactive CLI (`claude-run`) that orchestrates coding agent sessions. Subcommands include a rate-limit retry wrapper, a generic verify-fix loop, an adversarial spec-compliance reviewer, and a YAML pipeline.
 
 ### Skills
 
 - Repository: https://github.com/chamuka-labs/chamuka-skills
-- Description: Reusable skills and reference guides for coding agents.
+- Description: Reusable skills and reference guides for Claude Code.
+- Licence: Apache-2.0
 - Summary: A Claude Code plugin of reusable agent skills: techniques, patterns, and reference guides. Each skill is a SKILL.md that conforms to the Agent Skills specification.
 
-### Plane
+### Conduit
 
-- Repository: https://github.com/chamuka-labs/chamuka-plane
-- Description: Ephemeral compute platform built on Plane and OCI containers, with tiered isolation.
-- Summary: A hard fork of jamsocket/plane. Adds an in-sandbox HTTP daemon, an egress proxy, operator tooling, and OCI runtime images around the upstream controller, drone, and proxy.
+- Repository: https://github.com/chamuka-labs/chamuka-conduit
+- Description: A declarative action layer that lets agents call third-party services over REST and MCP.
+- Licence: Apache-2.0
+- Summary: Turns third-party SaaS APIs into callable, schema-typed actions, discoverable as LLM tools and over an MCP server. A new integration is a set of declarative manifests, not a code change. Credential storage is delegated to CredVault.
+
+### CredVault
+
+- Repository: https://github.com/chamuka-labs/chamuka-credvault
+- Description: A multi-tenant credential vault for apps and agents that act on behalf of many users.
+- Licence: Apache-2.0
+- Summary: Stores per-end-user OAuth tokens and API keys for many providers, encrypts them at rest, and keeps them valid across expiry, rotation, and revocation so a caller can request a valid access token for a user at a provider.
 
 ## Other work
 
+Products, experiments and open-source infrastructure from the lab. Each project has a clear status and a link to its code, documentation or demonstration.
 
-
-#### FormIt
+### FormIt
 
 - Repository: https://github.com/chamuka-labs/chamuka-formit
-- Description: Form builder for creating, managing, and collecting responses to surveys and forms.
-- Summary: Multi-page form creation with text, single-choice, and multiple-choice questions; draft, publish, and archive states; public share links; and a drag-and-drop builder. Built with Next.js, tRPC, PostgreSQL, and NextAuth. Demo: https://chamuka-formit.vercel.app
+- Description: A form builder for creating surveys and questionnaires and collecting responses.
+- Status: Experiment
+- Licence: Apache-2.0
+- Demo: https://chamuka-formit.vercel.app
+- Summary: Multi-page form creation with text, single-choice, and multiple-choice questions; draft, publish, and archive states; public share links; and a drag-and-drop builder. Built with Next.js, tRPC, PostgreSQL, and NextAuth.
 
-#### Waypoint
+### Waypoint
 
 - Repository: https://github.com/chamuka-labs/chamuka-waypoint
-- Description: Desktop workspace for evidence-led career research.
-- Summary: A personal career research desktop app for investigating direct-fit, adjacent, and stretch opportunities with source evidence and next steps. Implemented with Wails 2 and Go, SQLite, and TypeScript. Site: https://chamuka-labs.github.io/chamuka-waypoint/
+- Description: A desktop workspace for evidence-led career research.
+- Status: Experiment
+- Licence: Apache-2.0
+- Site: https://chamuka-labs.github.io/chamuka-waypoint/
+- Summary: A personal career research desktop app for investigating direct-fit, adjacent, and stretch opportunities with source evidence and next steps. Implemented with Wails 2 and Go, SQLite, and TypeScript.
 
 ## Approach
 

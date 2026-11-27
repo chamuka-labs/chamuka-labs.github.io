@@ -19,10 +19,12 @@
   <meta property="og:image" content="https://chamuka-labs.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chamuka Labs: Software for people. Infrastructure for agents.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chamuka Labs | AI-Native Software &amp; Agent Infrastructure">
   <meta name="twitter:description" content="Chamuka Labs builds AI-native products and open-source infrastructure for AI agents, from collaborative applications to secure execution and integrations.">
   <meta name="twitter:image" content="https://chamuka-labs.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="Chamuka Labs: Software for people. Infrastructure for agents.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#12100E" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F2EAD9" media="(prefers-color-scheme: light)">
@@ -83,7 +85,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "DrawIt",
-      "description": "Flagship product: a visual workspace where people and AI agents create and refine diagrams together. From thoughts to form. Coming soon as open source.",
+      "description": "Flagship product. A visual workspace where people and AI agents create and refine diagrams together. From thoughts to form. Coming soon as open source.",
       "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
@@ -91,7 +93,7 @@
       "name": "FormIt",
       "codeRepository": "https://github.com/chamuka-labs/chamuka-formit",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Form builder for creating, managing, and collecting responses to surveys and forms.",
+      "description": "A form builder for creating surveys and questionnaires and collecting responses.",
       "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
@@ -99,7 +101,7 @@
       "name": "Waypoint",
       "codeRepository": "https://github.com/chamuka-labs/chamuka-waypoint",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Desktop workspace for evidence-led career research.",
+      "description": "A desktop workspace for evidence-led career research.",
       "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
@@ -107,7 +109,7 @@
       "name": "Vmette",
       "codeRepository": "https://github.com/chamuka-labs/chamuka-vmette",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Hardware-isolated microVM sandbox for running local AI agents on macOS.",
+      "description": "A hardware-isolated, disposable Linux VM for running coding agents on macOS.",
       "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
@@ -115,7 +117,7 @@
       "name": "Conduit",
       "codeRepository": "https://github.com/chamuka-labs/chamuka-conduit",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Declarative action layer for AI agents over REST and MCP.",
+      "description": "A declarative action layer that lets agents call third-party services over REST and MCP.",
       "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
@@ -123,7 +125,7 @@
       "name": "CredVault",
       "codeRepository": "https://github.com/chamuka-labs/chamuka-credvault",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Multi-tenant credential vault for AI agent integrations.",
+      "description": "A multi-tenant credential vault for apps and agents that act on behalf of many users.",
       "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
@@ -131,7 +133,7 @@
       "name": "Agent Run",
       "codeRepository": "https://github.com/chamuka-labs/chamuka-agent-run",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Unattended runner for coding agents with rate-limit retry and verify-fix loops.",
+      "description": "An unattended runner for Claude Code sessions, with rate-limit retry and verify-fix loops.",
       "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
@@ -139,15 +141,15 @@
       "name": "Skills",
       "codeRepository": "https://github.com/chamuka-labs/chamuka-skills",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Reusable skills and reference guides for coding agents.",
+      "description": "Reusable skills and reference guides for Claude Code.",
       "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
       "@type": "SoftwareSourceCode",
       "name": "Plane",
       "codeRepository": "https://github.com/chamuka-labs/chamuka-plane",
-      "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Ephemeral compute platform built on Plane and OCI containers, with tiered isolation.",
+      "license": ["https://www.apache.org/licenses/LICENSE-2.0", "https://opensource.org/licenses/MIT"],
+      "description": "Short-lived container sandboxes for agents, with tiered isolation.",
       "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     }
   ]
@@ -159,14 +161,14 @@
   <header class="site-header">
     <div class="container header-row">
       <a class="brand" href="/" aria-label="Chamuka Labs home">
-        <img class="only-dark" src="/assets/v2/lockup-horizontal-dark.svg" alt="Chamuka Labs" width="157" height="40"><img class="only-light" src="/assets/v2/light/lockup-horizontal-light.svg" alt="Chamuka Labs" width="157" height="40">
+        <img class="only-dark" src="/assets/v2/lockup-horizontal-dark.svg" alt="Chamuka Labs" width="197" height="40"><img class="only-light" src="/assets/v2/light/lockup-horizontal-light.svg" alt="Chamuka Labs" width="197" height="40">
       </a>
       <nav class="nav nav-desktop" aria-label="Primary">
         <a href="#drawit">Work</a>
         <a href="#tools">Agent infrastructure</a>
         <a href="#approach">Approach</a>
         <a href="https://github.com/chamuka-labs">Open source</a>
-        <a class="btn btn-primary btn-sm" href="#hire">Contact</a>
+        <a class="btn btn-primary btn-sm" href="#contact">Contact</a>
       </nav>
       <button class="theme-toggle" type="button" hidden aria-describedby="theme-help">
         <span class="theme-toggle-icon" aria-hidden="true"></span><span class="theme-toggle-prefix">Theme: </span><span class="theme-toggle-text">System</span>
@@ -179,7 +181,7 @@
           <a href="#tools">Agent infrastructure</a>
           <a href="#approach">Approach</a>
           <a href="https://github.com/chamuka-labs">Open source</a>
-          <a class="btn btn-primary" href="#hire">Contact</a>
+          <a class="btn btn-primary" href="#contact">Contact</a>
         </nav>
       </details>
     </div>
@@ -193,10 +195,10 @@
           <div class="hero-copy">
             <h1 id="hero-heading" class="display-hero hero-two"><span>Software for people.</span> <span>Infrastructure for agents.</span></h1>
             <p class="hero-lead">We build AI-native products and the systems that let agents do useful work, safely and reliably.</p>
-            <p class="hero-body">We explore emerging technology, turn promising ideas into working software, and publish reusable tools where possible. Founder-led. Public work is Apache-2.0.</p>
+            <p class="hero-body">We explore emerging technology, turn promising ideas into working software, and publish reusable tools where possible. Public work is Apache-2.0.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="#tools">Explore our work <span class="arrow" aria-hidden="true">↓</span></a>
-              <a class="btn btn-ghost" href="#hire">Work with us <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-primary" href="#drawit">Explore our work <span class="arrow" aria-hidden="true">↓</span></a>
+              <a class="btn btn-ghost" href="#contact">Work with us <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
           <figure class="hero-media">
@@ -212,7 +214,7 @@
           <li><a href="#tools"><span class="label-num">02</span> Agent infrastructure</a></li>
           <li><a href="#experiments"><span class="label-num">03</span> Other work</a></li>
           <li><a href="#approach"><span class="label-num">04</span> Approach</a></li>
-          <li><a href="#hire"><span class="label-num">05</span> Work with us</a></li>
+          <li><a href="#contact"><span class="label-num">05</span> Work with us</a></li>
         </ol>
       </div>
     </section>
@@ -262,8 +264,8 @@
       <div class="container">
         <div class="section-head">
           <p class="label"><span class="label-num">02</span> Agent infrastructure</p>
-          <h2 id="tools-heading" class="display-d1">Give agents the tools to do real work</h2>
-          <p class="intro">Agents need somewhere to run, a controlled way to reach services, and safe access to the credentials they use. We build the infrastructure behind those boundaries: separate open-source projects, grouped by what they do. All Apache-2.0.</p>
+          <h2 id="tools-heading" class="display-d1">Give agents the tools to do real work.</h2>
+          <p class="intro">Agents need somewhere to run, a controlled way to access services, and secure access to the resources they use. We build the infrastructure behind those boundaries: separate open-source projects, grouped by what they do.</p>
         </div>
         <div class="card-grid">
           <article class="project card" id="vmette" aria-labelledby="vmette-name">
@@ -271,7 +273,7 @@
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.1</span> Execution and isolation</p>
                 <h3 id="vmette-name" class="display-d2">Vmette</h3>
-                <p class="project-line">A disposable Linux VM for your coding agent, on macOS.</p>
+                <p class="project-line">A hardware-isolated, disposable Linux VM for running coding agents on macOS.</p>
               </div>
               <div class="project-body">
                 <div class="project-case">
@@ -279,7 +281,7 @@
                   <p><span class="case-k">Approach</span>Vmette runs that work in a hardware-isolated Linux VM that boots in about a second, sees only shared folders and has no network until you pass <code>--net</code>.</p>
                 </div>
                 <dl class="project-facts">
-                  <div><dt>Status</dt><dd>Open source · Apache-2.0</dd></div>
+                  <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-vmette">GitHub<span class="visually-hidden"> for Vmette</span> <span aria-hidden="true">↗</span></a> <a href="https://chamuka-labs.github.io/chamuka-vmette/">Docs<span class="visually-hidden"> for Vmette</span> <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
               </div>
@@ -296,7 +298,7 @@
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.2</span> Execution and isolation</p>
                 <h3 id="plane-name" class="display-d2">Plane</h3>
-                <p class="project-line">Short-lived container sandboxes with tiered isolation.</p>
+                <p class="project-line">Short-lived container sandboxes for agents, with tiered isolation.</p>
               </div>
               <div class="project-body">
                 <div class="project-case">
@@ -304,7 +306,8 @@
                   <p><span class="case-k">Approach</span>A hard fork of jamsocket/plane that starts OCI containers on demand, with an egress proxy, base images and TypeScript and Python SDKs.</p>
                 </div>
                 <dl class="project-facts">
-                  <div><dt>Status</dt><dd>In development · Apache-2.0</dd></div>
+                  <div><dt>Status</dt><dd>In development</dd></div>
+                  <div><dt>Licence</dt><dd>Apache-2.0 (forked crates MIT and Apache-2.0)</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-plane">GitHub<span class="visually-hidden"> for Plane</span> <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
               </div>
@@ -321,7 +324,7 @@
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.3</span> Agent workflows</p>
                 <h3 id="agent-run-name" class="display-d2">Agent Run</h3>
-                <p class="project-line">Runs Claude Code sessions unattended.</p>
+                <p class="project-line">An unattended runner for Claude Code sessions, with rate-limit retry and verify-fix loops.</p>
               </div>
               <div class="project-body">
                 <div class="project-case">
@@ -329,7 +332,7 @@
                   <p><span class="case-k">Approach</span>It waits out rate limits, loops a worker until a check passes and scores the result against a spec, composed in YAML.</p>
                 </div>
                 <dl class="project-facts">
-                  <div><dt>Status</dt><dd>Open source · Apache-2.0</dd></div>
+                  <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-agent-run">GitHub<span class="visually-hidden"> for Agent Run</span> <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
               </div>
@@ -346,7 +349,7 @@
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.4</span> Agent capabilities</p>
                 <h3 id="skills-name" class="display-d2">Skills</h3>
-                <p class="project-line">Reusable skills for Claude Code.</p>
+                <p class="project-line">Reusable skills and reference guides for Claude Code.</p>
               </div>
               <div class="project-body">
                 <div class="project-case">
@@ -354,7 +357,7 @@
                   <p><span class="case-k">Approach</span>A plugin of <code>SKILL.md</code> skills that follow the Agent Skills specification, installed with one <code>claude plugin add</code> command.</p>
                 </div>
                 <dl class="project-facts">
-                  <div><dt>Status</dt><dd>Open source · Apache-2.0</dd></div>
+                  <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-skills">GitHub<span class="visually-hidden"> for Skills</span> <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
               </div>
@@ -371,7 +374,7 @@
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.5</span> Integrations and tool access</p>
                 <h3 id="conduit-name" class="display-d2">Conduit</h3>
-                <p class="project-line">One API for agents to call third-party services.</p>
+                <p class="project-line">A declarative action layer that lets agents call third-party services over REST and MCP.</p>
               </div>
               <div class="project-body">
                 <div class="project-case">
@@ -379,7 +382,7 @@
                   <p><span class="case-k">Approach</span>Each integration is a set of manifests, reached as function-calling tools or over MCP; tokens come from CredVault at call time.</p>
                 </div>
                 <dl class="project-facts">
-                  <div><dt>Status</dt><dd>v1 complete · Apache-2.0</dd></div>
+                  <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-conduit">GitHub<span class="visually-hidden"> for Conduit</span> <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
               </div>
@@ -396,7 +399,7 @@
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.6</span> Credentials</p>
                 <h3 id="credvault-name" class="display-d2">CredVault</h3>
-                <p class="project-line">A credential vault for apps and agents that act on behalf of many users.</p>
+                <p class="project-line">A multi-tenant credential vault for apps and agents that act on behalf of many users.</p>
               </div>
               <div class="project-body">
                 <div class="project-case">
@@ -404,7 +407,7 @@
                   <p><span class="case-k">Approach</span>It stores per-user OAuth tokens and API keys encrypted at rest, keeps them fresh, and returns a valid token or a clear reason why not.</p>
                 </div>
                 <dl class="project-facts">
-                  <div><dt>Status</dt><dd>Open source · Apache-2.0</dd></div>
+                  <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-credvault">GitHub<span class="visually-hidden"> for CredVault</span> <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
               </div>
@@ -425,7 +428,7 @@
         <div class="section-head">
           <p class="label"><span class="label-num">03</span> Other work</p>
           <h2 id="experiments-heading" class="display-d1">Other work</h2>
-          <p class="intro">Experiments from the lab. Each has a plain status and a link to its code, documentation or demo.</p>
+          <p class="intro">Products, experiments and open-source infrastructure from the lab. Each project has a clear status and a link to its code, documentation or demonstration.</p>
         </div>
         <div class="card-grid">
           <article class="project card" id="formit" aria-labelledby="formit-name">
@@ -433,7 +436,7 @@
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">03.1</span> Forms</p>
                 <h3 id="formit-name" class="display-d2">FormIt</h3>
-                <p class="project-line">A form builder for surveys and questionnaires.</p>
+                <p class="project-line">A form builder for creating surveys and questionnaires and collecting responses.</p>
               </div>
               <div class="project-body">
                 <div class="project-case">
@@ -441,7 +444,8 @@
                   <p><span class="case-k">Approach</span>Build multi-page forms, preview as you go, share by public link and track submissions per form.</p>
                 </div>
                 <dl class="project-facts">
-                  <div><dt>Status</dt><dd>Experiment · Apache-2.0</dd></div>
+                  <div><dt>Status</dt><dd>Experiment</dd></div>
+                  <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-formit">GitHub<span class="visually-hidden"> for FormIt</span> <span aria-hidden="true">↗</span></a> <a href="https://chamuka-formit.vercel.app">Live demo<span class="visually-hidden"> for FormIt</span> <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
               </div>
@@ -458,7 +462,7 @@
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">03.2</span> Career research</p>
                 <h3 id="waypoint-name" class="display-d2">Waypoint</h3>
-                <p class="project-line">A desktop app for researching your next role.</p>
+                <p class="project-line">A desktop workspace for evidence-led career research.</p>
               </div>
               <div class="project-body">
                 <div class="project-case">
@@ -466,7 +470,8 @@
                   <p><span class="case-k">Approach</span>It finds direct-fit, adjacent and stretch roles with source evidence, on your computer, through your own Codex CLI.</p>
                 </div>
                 <dl class="project-facts">
-                  <div><dt>Status</dt><dd>Experiment · Apache-2.0</dd></div>
+                  <div><dt>Status</dt><dd>Experiment</dd></div>
+                  <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-waypoint">GitHub<span class="visually-hidden"> for Waypoint</span> <span aria-hidden="true">↗</span></a> <a href="https://chamuka-labs.github.io/chamuka-waypoint/">Site<span class="visually-hidden"> for Waypoint</span> <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
               </div>
@@ -487,7 +492,7 @@
       <div class="container">
         <div class="section-head">
           <p class="label"><span class="label-num">04</span> Approach</p>
-          <h2 id="approach-heading" class="display-d1">Research through engineering</h2>
+          <h2 id="approach-heading" class="display-d1">Research through engineering.</h2>
           <p class="intro">We start with problems, not technology demonstrations. We explore an idea, test it in a working system, understand its limits and improve it until it is useful. We favour working software, clear technical decisions and measurable behaviour over impressive demonstrations.</p>
         </div>
         <div class="cells cells-4">
@@ -515,7 +520,7 @@
       </div>
     </section>
 
-    <section class="section hire" id="hire" aria-labelledby="hire-heading">
+    <section class="section hire" id="contact" aria-labelledby="hire-heading">
       <div class="container hire-inner">
         <p class="label"><span class="label-num">05</span> Work with us</p>
         <h2 id="hire-heading" class="display-d1">Have a problem worth building something for?</h2>
@@ -527,7 +532,7 @@
         </ul>
         <p class="intro">Bring us an idea, a technical challenge or an existing system. We’ll work out what is worth building, how to approach it and what it will take to deliver.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="mailto:dev@chamuka.ai?subject=Work%20with%20Chamuka%20Labs">Tell us what you're building <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="mailto:dev@chamuka.ai?subject=Work%20with%20Chamuka%20Labs">Tell us what you’re trying to build <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://github.com/chamuka-labs">See the code <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
         <p class="hire-mail">Or write to <a href="mailto:dev@chamuka.ai">dev@chamuka.ai</a></p>

@@ -6,35 +6,34 @@ Software for people. Infrastructure for agents. We build AI-native products and 
 
 Website: https://chamuka-labs.github.io/
 Organization: https://github.com/chamuka-labs
-License: Apache-2.0
+License: Apache-2.0 (Plane's forked upstream crates are MIT AND Apache-2.0)
 Work and general: dev@chamuka.ai
 Security and conduct: security@chamuka.ai
+Brand system: Daybreak (https://github.com/chamuka-labs/chamuka-design)
 
-DrawIt is the lab's featured product: a visual workspace where people and AI agents create and refine diagrams together. From thoughts to form. Coming soon as open source. That line is DrawIt's only, never the lab's. There is no public repository yet.
-
-Brand system: Daybreak, at https://github.com/chamuka-labs/chamuka-design
-
-Work with us: we work with teams building AI-native products, bringing agents into existing workflows, and engineering agent execution and integration. Email dev@chamuka.ai.
+Work with us: we work with teams developing AI-native products, bringing agents into existing workflows, and solving hard engineering problems around agent execution and integration. Email dev@chamuka.ai.
 
 ## Featured product: DrawIt
 
-- DrawIt: AI-assisted visual design. A visual workspace where people and AI agents create and refine diagrams together; describe a diagram in chat, the agent builds it on the canvas, then you refine it by hand. Works with a local or a cloud agent. From thoughts to form. Status: coming soon as open source. Not public yet.
+- DrawIt: A visual workspace where people and AI agents create and refine diagrams together. AI-assisted visual design: describe a diagram in chat, the agent builds it on the canvas, then you refine it by hand; works with a local or a cloud agent. From thoughts to form. Status: coming soon as open source. No public repository yet.
 
 ## Agent infrastructure
 
-- [Vmette](https://github.com/chamuka-labs/chamuka-vmette): Hardware-isolated microVM sandbox for running local AI agents on macOS. Docs: https://chamuka-labs.github.io/chamuka-vmette/
-- [Conduit](https://github.com/chamuka-labs/chamuka-conduit): Declarative action layer for AI agents over REST and MCP.
-- [CredVault](https://github.com/chamuka-labs/chamuka-credvault): Multi-tenant credential vault for AI agent integrations.
-- [Agent Run](https://github.com/chamuka-labs/chamuka-agent-run): Unattended runner for coding agents with rate-limit retry and verify-fix loops. Binary: `claude-run`.
-- [Skills](https://github.com/chamuka-labs/chamuka-skills): Reusable skills and reference guides for coding agents.
-- [Plane](https://github.com/chamuka-labs/chamuka-plane): In development. Ephemeral compute platform built on Plane and OCI containers, with tiered isolation.
+Agents need somewhere to run, a controlled way to access services, and secure access to the resources they use. Separate open-source projects, grouped by what they do.
+
+- [Vmette](https://github.com/chamuka-labs/chamuka-vmette): A hardware-isolated, disposable Linux VM for running coding agents on macOS. Docs: https://chamuka-labs.github.io/chamuka-vmette/
+- [Plane](https://github.com/chamuka-labs/chamuka-plane): Short-lived container sandboxes for agents, with tiered isolation. Status: In development.
+- [Agent Run](https://github.com/chamuka-labs/chamuka-agent-run): An unattended runner for Claude Code sessions, with rate-limit retry and verify-fix loops.
+- [Skills](https://github.com/chamuka-labs/chamuka-skills): Reusable skills and reference guides for Claude Code.
+- [Conduit](https://github.com/chamuka-labs/chamuka-conduit): A declarative action layer that lets agents call third-party services over REST and MCP.
+- [CredVault](https://github.com/chamuka-labs/chamuka-credvault): A multi-tenant credential vault for apps and agents that act on behalf of many users.
 
 ## Other work
 
+Products, experiments and open-source infrastructure from the lab. Each project has a clear status and a link to its code, documentation or demonstration.
 
-
-- [FormIt](https://github.com/chamuka-labs/chamuka-formit): Form builder for creating, managing, and collecting responses to surveys and forms. Demo: https://chamuka-formit.vercel.app
-- [Waypoint](https://github.com/chamuka-labs/chamuka-waypoint): Desktop workspace for evidence-led career research. Site: https://chamuka-labs.github.io/chamuka-waypoint/
+- [FormIt](https://github.com/chamuka-labs/chamuka-formit): A form builder for creating surveys and questionnaires and collecting responses. Status: Experiment. Demo: https://chamuka-formit.vercel.app
+- [Waypoint](https://github.com/chamuka-labs/chamuka-waypoint): A desktop workspace for evidence-led career research. Status: Experiment. Site: https://chamuka-labs.github.io/chamuka-waypoint/
 
 ## Approach
 
