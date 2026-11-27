@@ -11,17 +11,15 @@ Work and general: dev@chamuka.ai
 Security and conduct: security@chamuka.ai
 Brand system: Daybreak (https://github.com/chamuka-labs/chamuka-design)
 
-DrawIt is an experiment under agent and human interaction. A canvas you and the model both edit. From thoughts to form. Coming soon as open source. That line is DrawIt's only, never the lab's. There is no public repository yet.
+DrawIt is the lab's featured product: a visual workspace where people and AI agents create and refine diagrams together. From thoughts to form. Coming soon as open source. That line is DrawIt's only, never the lab's. There is no public repository yet.
 
 Work with us: we work with teams building AI-native products, bringing agents into existing workflows, and engineering agent execution and integration. Email dev@chamuka.ai.
 
 This file expands the brief catalogue in /llms.txt with each public repository's description and a short README summary. It does not invent features. Research means applied engineering only: no papers, benchmarks, or evaluation claims.
 
-## What we do
+## Featured product: DrawIt
 
-- Products: AI-native products. The model works inside the thing you are making, not in a chat panel on the side.
-- Applied research: engineering that puts methods into running systems.
-- Tools for agents: sandboxes, credentials, skills and runners. Risky code runs in a VM, secrets stay in a vault, and API calls go through declared actions.
+- DrawIt: AI-assisted visual design. A visual workspace where people and AI agents create and refine diagrams together; describe a diagram in chat, the agent builds it on the canvas, then you refine it by hand. Works with a local or a cloud agent. From thoughts to form. Status: coming soon as open source. Not public yet.
 
 ## Agent infrastructure
 
@@ -61,15 +59,9 @@ This file expands the brief catalogue in /llms.txt with each public repository's
 - Description: Ephemeral compute platform built on Plane and OCI containers, with tiered isolation.
 - Summary: A hard fork of jamsocket/plane. Adds an in-sandbox HTTP daemon, an egress proxy, operator tooling, and OCI runtime images around the upstream controller, drone, and proxy.
 
-## Experiments
+## Other work
 
-### Agent and human interaction
 
-#### DrawIt
-
-A canvas you and the model both edit. From thoughts to form. Coming soon as open source. No public repository.
-
-### Other experiments
 
 #### FormIt
 
@@ -82,3 +74,12 @@ A canvas you and the model both edit. From thoughts to form. Coming soon as open
 - Repository: https://github.com/chamuka-labs/chamuka-waypoint
 - Description: Desktop workspace for evidence-led career research.
 - Summary: A personal career research desktop app for investigating direct-fit, adjacent, and stretch opportunities with source evidence and next steps. Implemented with Wails 2 and Go, SQLite, and TypeScript. Site: https://chamuka-labs.github.io/chamuka-waypoint/
+
+## Approach
+
+Research through engineering. We start with problems, not technology demonstrations, and favour working software, clear technical decisions and measurable behaviour.
+
+- Build to learn: test ideas in running systems.
+- Engineer for reality: account for security, performance and failure.
+- Keep people involved: make behaviour inspectable and controllable.
+- Share what works: publish reusable code and document limitations.

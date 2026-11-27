@@ -49,7 +49,7 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://chamuka.ai/#organization",
+      "@id": "https://chamuka-labs.github.io/#organization",
       "name": "Chamuka Labs",
       "url": "https://chamuka-labs.github.io/",
       "description": "Chamuka Labs is an applied AI lab: we ship AI-native products, put research into practice, and build tools for AI agents.",
@@ -77,14 +77,14 @@
       "@id": "https://chamuka-labs.github.io/#website",
       "url": "https://chamuka-labs.github.io/",
       "name": "Chamuka Labs",
-      "description": "Applied AI lab. We ship products, put research to work, and build tools for agents.",
-      "publisher": { "@id": "https://chamuka.ai/#organization" }
+      "description": "Chamuka Labs builds AI-native products and open-source infrastructure for AI agents, from collaborative applications to secure execution and integrations.",
+      "publisher": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "DrawIt",
-      "description": "A canvas you and the model both edit. From thoughts to form. Coming soon as open source.",
-      "creator": { "@id": "https://chamuka.ai/#organization" }
+      "description": "Flagship product: a visual workspace where people and AI agents create and refine diagrams together. From thoughts to form. Coming soon as open source.",
+      "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -92,7 +92,7 @@
       "codeRepository": "https://github.com/chamuka-labs/chamuka-formit",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "description": "Form builder for creating, managing, and collecting responses to surveys and forms.",
-      "creator": { "@id": "https://chamuka.ai/#organization" }
+      "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -100,7 +100,7 @@
       "codeRepository": "https://github.com/chamuka-labs/chamuka-waypoint",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "description": "Desktop workspace for evidence-led career research.",
-      "creator": { "@id": "https://chamuka.ai/#organization" }
+      "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -108,7 +108,7 @@
       "codeRepository": "https://github.com/chamuka-labs/chamuka-vmette",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "description": "Hardware-isolated microVM sandbox for running local AI agents on macOS.",
-      "creator": { "@id": "https://chamuka.ai/#organization" }
+      "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -116,7 +116,7 @@
       "codeRepository": "https://github.com/chamuka-labs/chamuka-conduit",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "description": "Declarative action layer for AI agents over REST and MCP.",
-      "creator": { "@id": "https://chamuka.ai/#organization" }
+      "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -124,7 +124,7 @@
       "codeRepository": "https://github.com/chamuka-labs/chamuka-credvault",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "description": "Multi-tenant credential vault for AI agent integrations.",
-      "creator": { "@id": "https://chamuka.ai/#organization" }
+      "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -132,7 +132,7 @@
       "codeRepository": "https://github.com/chamuka-labs/chamuka-agent-run",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "description": "Unattended runner for coding agents with rate-limit retry and verify-fix loops.",
-      "creator": { "@id": "https://chamuka.ai/#organization" }
+      "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -140,7 +140,7 @@
       "codeRepository": "https://github.com/chamuka-labs/chamuka-skills",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "description": "Reusable skills and reference guides for coding agents.",
-      "creator": { "@id": "https://chamuka.ai/#organization" }
+      "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -148,7 +148,7 @@
       "codeRepository": "https://github.com/chamuka-labs/chamuka-plane",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "description": "Ephemeral compute platform built on Plane and OCI containers, with tiered isolation.",
-      "creator": { "@id": "https://chamuka.ai/#organization" }
+      "creator": { "@id": "https://chamuka-labs.github.io/#organization" }
     }
   ]
 }
@@ -162,8 +162,9 @@
         <img class="only-dark" src="/assets/v2/lockup-horizontal-dark.svg" alt="Chamuka Labs" width="157" height="40"><img class="only-light" src="/assets/v2/light/lockup-horizontal-light.svg" alt="Chamuka Labs" width="157" height="40">
       </a>
       <nav class="nav nav-desktop" aria-label="Primary">
+        <a href="#drawit">Work</a>
         <a href="#tools">Agent infrastructure</a>
-        <a href="#experiments">Experiments</a>
+        <a href="#approach">Approach</a>
         <a href="https://github.com/chamuka-labs">Open source</a>
         <a class="btn btn-primary btn-sm" href="#hire">Contact</a>
       </nav>
@@ -174,8 +175,9 @@
       <details class="nav-menu">
         <summary>Menu</summary>
         <nav class="nav-mobile" aria-label="Primary mobile">
+          <a href="#drawit">Work</a>
           <a href="#tools">Agent infrastructure</a>
-          <a href="#experiments">Experiments</a>
+          <a href="#approach">Approach</a>
           <a href="https://github.com/chamuka-labs">Open source</a>
           <a class="btn btn-primary" href="#hire">Contact</a>
         </nav>
@@ -199,49 +201,63 @@
           </div>
           <figure class="hero-media">
             <picture>
-              <source type="image/avif" srcset="/assets/v2/hero/hero-576.avif 576w, /assets/v2/hero/hero-864.avif 864w, /assets/v2/hero/hero-1152.avif 1152w" sizes="(max-width: 900px) calc(100vw - 40px), 480px">
-              <source type="image/webp" srcset="/assets/v2/hero/hero-576.webp 576w, /assets/v2/hero/hero-864.webp 864w, /assets/v2/hero/hero-1152.webp 1152w" sizes="(max-width: 900px) calc(100vw - 40px), 480px">
-              <img src="/assets/v2/hero/hero-1152.jpg" srcset="/assets/v2/hero/hero-576.jpg 576w, /assets/v2/hero/hero-864.jpg 864w, /assets/v2/hero/hero-1152.jpg 1152w" sizes="(max-width: 900px) calc(100vw - 40px), 480px" width="1152" height="864" fetchpriority="high" decoding="async" alt="Morning light across a workshop desk with a sketchbook of geometric drawings, a laptop and a compass.">
+              <source type="image/avif" srcset="/assets/v2/hero/daybreak-576.avif 576w, /assets/v2/hero/daybreak-864.avif 864w, /assets/v2/hero/daybreak-1152.avif 1152w" sizes="(max-width: 900px) calc(100vw - 40px), 480px">
+              <source type="image/webp" srcset="/assets/v2/hero/daybreak-576.webp 576w, /assets/v2/hero/daybreak-864.webp 864w, /assets/v2/hero/daybreak-1152.webp 1152w" sizes="(max-width: 900px) calc(100vw - 40px), 480px">
+              <img src="/assets/v2/hero/daybreak-1152.jpg" srcset="/assets/v2/hero/daybreak-576.jpg 576w, /assets/v2/hero/daybreak-864.jpg 864w, /assets/v2/hero/daybreak-1152.jpg 1152w" sizes="(max-width: 900px) calc(100vw - 40px), 480px" width="1152" height="864" fetchpriority="high" decoding="async" alt="An abstract composition on a dark ground: an ember circle, a slate panel, a thin gold arc and a drafting grid with cream points.">
             </picture>
           </figure>
         </div>
         <ol class="index-strip" aria-label="On this page">
-          <li><a href="#what-we-do"><span class="label-num">01</span> What we do</a></li>
+          <li><a href="#drawit"><span class="label-num">01</span> DrawIt</a></li>
           <li><a href="#tools"><span class="label-num">02</span> Agent infrastructure</a></li>
-          <li><a href="#experiments"><span class="label-num">03</span> Experiments</a></li>
-          <li><a href="#hire"><span class="label-num">04</span> Work with us</a></li>
+          <li><a href="#experiments"><span class="label-num">03</span> Other work</a></li>
+          <li><a href="#approach"><span class="label-num">04</span> Approach</a></li>
+          <li><a href="#hire"><span class="label-num">05</span> Work with us</a></li>
         </ol>
       </div>
     </section>
 
-    <section class="section" id="what-we-do" aria-labelledby="what-heading">
+<!-- PROJECTS:START -->
+    <section class="section feature" id="drawit" aria-labelledby="drawit-name">
       <div class="container">
         <div class="section-head">
-          <p class="label"><span class="label-num">01</span> What we do</p>
-          <h2 id="what-heading" class="display-d1">Three lines of work</h2>
-          <p class="intro">Products you can use, research put into running systems, and tools that let agents work without full access to your machine.</p>
+          <p class="label"><span class="label-num">01</span> Featured product</p>
+          <h2 id="drawit-name" class="display-d1">DrawIt<span class="feature-sub">AI-assisted visual design</span></h2>
+          <p class="intro">A visual workspace where people and AI agents create and refine diagrams together. It works with a local or a cloud agent.</p>
         </div>
-        <div class="cells cells-3">
-          <article class="cell">
-            <p class="cell-num" aria-hidden="true">A</p>
-            <h3 class="display-d3">Products</h3>
-            <p>We ship AI-native products: the model works inside the thing you are making, such as a shared canvas or a research workspace, not in a chat panel on the side.</p>
-          </article>
-          <article class="cell">
-            <p class="cell-num" aria-hidden="true">B</p>
-            <h3 class="display-d3">Applied research</h3>
-            <p>Research here means engineering: take a method, get it running in a real system, and be plain about its limits. No papers, leaderboards or evaluation claims.</p>
-          </article>
-          <article class="cell">
-            <p class="cell-num" aria-hidden="true">C</p>
-            <h3 class="display-d3">Tools for agents</h3>
-            <p>Sandboxes, credentials, skills and runners. Risky code runs in a VM, secrets stay in a vault, and API calls go through declared actions.</p>
-          </article>
+        <div class="project-head feature-head">
+          <div class="project-title">
+            <p class="feature-tag display-d3">From thoughts to form.</p>
+          </div>
+          <div class="project-body">
+            <div class="project-case">
+              <p><span class="case-k">Problem</span>Getting a diagram out of your head and onto a canvas you can still edit.</p>
+              <p><span class="case-k">Approach</span>Describe it in chat, the agent builds it on the canvas, then you refine it by hand.</p>
+            </div>
+            <dl class="project-facts">
+              <div><dt>Status</dt><dd><span class="badge">Coming soon as open source</span></dd></div>
+              <div><dt>Links</dt><dd><span class="pf-muted">Not public yet</span></dd></div>
+            </dl>
+          </div>
         </div>
+        <figure class="project-visual pv-shot feature-visual">
+          <div class="pv-frame">
+            <picture class="only-dark">
+              <source type="image/avif" srcset="/assets/drawit/drawit-dark-1200.avif 1200w, /assets/drawit/drawit-dark.avif 2400w" sizes="(max-width: 1280px) calc(100vw - 40px), 1200px">
+              <source type="image/webp" srcset="/assets/drawit/drawit-dark-1200.webp 1200w, /assets/drawit/drawit-dark.webp 2400w" sizes="(max-width: 1280px) calc(100vw - 40px), 1200px">
+              <img class="pv-shot" src="/assets/drawit/drawit-dark.png" width="2400" height="1453" loading="lazy" decoding="async" alt="The DrawIt editor in dark mode: a grid canvas with a getting-started card, a top toolbar, a bottom tool bar with the AI button, and a side panel where you describe a diagram for the agent to build.">
+            </picture>
+            <picture class="only-light">
+              <source type="image/avif" srcset="/assets/drawit/drawit-light-1200.avif 1200w, /assets/drawit/drawit-light.avif 2400w" sizes="(max-width: 1280px) calc(100vw - 40px), 1200px">
+              <source type="image/webp" srcset="/assets/drawit/drawit-light-1200.webp 1200w, /assets/drawit/drawit-light.webp 2400w" sizes="(max-width: 1280px) calc(100vw - 40px), 1200px">
+              <img class="pv-shot" src="/assets/drawit/drawit-light.png" width="2400" height="1453" loading="lazy" decoding="async" alt="The DrawIt editor in light mode: a grid canvas with a getting-started card, a top toolbar, a bottom tool bar with the AI button, and a side panel where you describe a diagram for the agent to build.">
+            </picture>
+          </div>
+          <figcaption>The DrawIt editor: an empty canvas with the agent panel open.</figcaption>
+        </figure>
       </div>
     </section>
 
-<!-- PROJECTS:START -->
     <section class="section group-head" id="tools" aria-labelledby="tools-heading">
       <div class="container">
         <div class="section-head">
@@ -249,17 +265,8 @@
           <h2 id="tools-heading" class="display-d1">Give agents the tools to do real work</h2>
           <p class="intro">Agents need somewhere to run, a controlled way to reach services, and safe access to the credentials they use. We build the infrastructure behind those boundaries: separate open-source projects, grouped by what they do. All Apache-2.0.</p>
         </div>
-        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Agent infrastructure">
-          <div class="carousel-bar">
-            <ul class="carousel-tabs" aria-label="Agent infrastructure: jump to a project"><li><a href="#vmette" data-slide="0">Vmette</a></li><li><a href="#plane" data-slide="1">Plane</a></li><li><a href="#agent-run" data-slide="2">Agent Run</a></li><li><a href="#skills" data-slide="3">Skills</a></li><li><a href="#conduit" data-slide="4">Conduit</a></li><li><a href="#credvault" data-slide="5">CredVault</a></li></ul>
-            <div class="carousel-ctrl" hidden>
-              <p class="carousel-count" aria-live="polite" aria-atomic="true"><span class="visually-hidden">Agent infrastructure: project </span><span class="cc-now">01</span> / 06</p>
-              <button class="carousel-btn" type="button" data-dir="-1" aria-label="Previous project"><span aria-hidden="true">←</span></button>
-              <button class="carousel-btn" type="button" data-dir="1" aria-label="Next project"><span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-          <div class="carousel-track" tabindex="0" aria-label="Agent infrastructure slides. Use the arrow keys to move between projects.">
-          <article class="slide project" id="vmette" role="group" aria-roledescription="slide" aria-label="1 of 6: Vmette">
+        <div class="card-grid">
+          <article class="project card" id="vmette" aria-labelledby="vmette-name">
             <div class="project-head">
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.1</span> Execution and isolation</p>
@@ -268,8 +275,8 @@
               </div>
               <div class="project-body">
                 <div class="project-case">
-                  <p><span class="case-k">Problem</span>Coding agents install packages, run model output and read pages that can carry prompt injection, all on your machine.</p>
-                  <p><span class="case-k">Approach</span>Vmette sends that work to a hardware-isolated Linux VM with its own kernel. It boots in about a second, sees only the folders you share, and has no network until you pass <code>--net</code>. It is also an MCP server, so an agent host needs one line of config.</p>
+                  <p><span class="case-k">Problem</span>Coding agents run untrusted code and read pages that can carry prompt injection.</p>
+                  <p><span class="case-k">Approach</span>Vmette runs that work in a hardware-isolated Linux VM that boots in about a second, sees only shared folders and has no network until you pass <code>--net</code>.</p>
                 </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Open source · Apache-2.0</dd></div>
@@ -284,7 +291,7 @@
               <figcaption>Host, microVM, agent isolation. The guest has its own kernel.<span class="pv-hint"> Tap to open it full size.</span></figcaption>
             </figure>
           </article>
-          <article class="slide project" id="plane" role="group" aria-roledescription="slide" aria-label="2 of 6: Plane">
+          <article class="project card" id="plane" aria-labelledby="plane-name">
             <div class="project-head">
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.2</span> Execution and isolation</p>
@@ -293,11 +300,11 @@
               </div>
               <div class="project-body">
                 <div class="project-case">
-                  <p><span class="case-k">Problem</span>Agents need sandboxes that start on demand, live briefly and are only as open as the task needs.</p>
-                  <p><span class="case-k">Approach</span>A hard fork of jamsocket/plane that starts OCI containers on demand. It adds an in-sandbox HTTP daemon, an egress proxy, base images (one with a desktop) and operator tooling, plus TypeScript and Python SDKs.</p>
+                  <p><span class="case-k">Problem</span>Agents need sandboxes that start on demand and are only as open as the task needs.</p>
+                  <p><span class="case-k">Approach</span>A hard fork of jamsocket/plane that starts OCI containers on demand, with an egress proxy, base images and TypeScript and Python SDKs.</p>
                 </div>
                 <dl class="project-facts">
-                  <div><dt>Status</dt><dd>Open source · Apache-2.0</dd></div>
+                  <div><dt>Status</dt><dd>In development · Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-plane">GitHub<span class="visually-hidden"> for Plane</span> <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
               </div>
@@ -309,7 +316,7 @@
               <figcaption>Controller, drone and proxy over tiered sandboxes.<span class="pv-hint"> Tap to open it full size.</span></figcaption>
             </figure>
           </article>
-          <article class="slide project" id="agent-run" role="group" aria-roledescription="slide" aria-label="3 of 6: Agent Run">
+          <article class="project card" id="agent-run" aria-labelledby="agent-run-name">
             <div class="project-head">
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.3</span> Agent workflows</p>
@@ -319,7 +326,7 @@
               <div class="project-body">
                 <div class="project-case">
                   <p><span class="case-k">Problem</span>Long Claude Code sessions stop at rate limits, and someone still has to check the result.</p>
-                  <p><span class="case-k">Approach</span>Agent Run waits out rate limits and resumes, loops a worker against a check until the check passes, and scores the result against a spec. The subcommands compose in a YAML pipeline. The binary is still called <code>claude-run</code>.</p>
+                  <p><span class="case-k">Approach</span>It waits out rate limits, loops a worker until a check passes and scores the result against a spec, composed in YAML.</p>
                 </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Open source · Apache-2.0</dd></div>
@@ -334,7 +341,7 @@
               <figcaption>Retry, verify, review, composed by a YAML pipeline.<span class="pv-hint"> Tap to open it full size.</span></figcaption>
             </figure>
           </article>
-          <article class="slide project" id="skills" role="group" aria-roledescription="slide" aria-label="4 of 6: Skills">
+          <article class="project card" id="skills" aria-labelledby="skills-name">
             <div class="project-head">
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.4</span> Agent capabilities</p>
@@ -343,8 +350,8 @@
               </div>
               <div class="project-body">
                 <div class="project-case">
-                  <p><span class="case-k">Problem</span>Techniques, patterns and reference guides are easy to lose between Claude Code projects.</p>
-                  <p><span class="case-k">Approach</span>A plugin of agent skills. Each skill is a <code>SKILL.md</code> with YAML frontmatter and instructions, following the Agent Skills specification. Install it with one <code>claude plugin add</code> command.</p>
+                  <p><span class="case-k">Problem</span>Useful techniques and reference guides get lost between Claude Code projects.</p>
+                  <p><span class="case-k">Approach</span>A plugin of <code>SKILL.md</code> skills that follow the Agent Skills specification, installed with one <code>claude plugin add</code> command.</p>
                 </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Open source · Apache-2.0</dd></div>
@@ -359,7 +366,7 @@
               <figcaption>SKILL.md files, collected as one Claude Code plugin.<span class="pv-hint"> Tap to open it full size.</span></figcaption>
             </figure>
           </article>
-          <article class="slide project" id="conduit" role="group" aria-roledescription="slide" aria-label="5 of 6: Conduit">
+          <article class="project card" id="conduit" aria-labelledby="conduit-name">
             <div class="project-head">
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.5</span> Integrations and tool access</p>
@@ -368,11 +375,11 @@
               </div>
               <div class="project-body">
                 <div class="project-case">
-                  <p><span class="case-k">Problem</span>Agents need to call many third-party services, without new code or stored secrets for each one.</p>
-                  <p><span class="case-k">Approach</span>Each integration is a set of manifests (endpoint, input schema, auth and output), not new code. Agents reach the actions as function-calling tools or over MCP. Conduit stores no credentials; it asks CredVault for a valid token when it makes the call.</p>
+                  <p><span class="case-k">Problem</span>Agents need to call many services without new code or stored secrets for each one.</p>
+                  <p><span class="case-k">Approach</span>Each integration is a set of manifests, reached as function-calling tools or over MCP; tokens come from CredVault at call time.</p>
                 </div>
                 <dl class="project-facts">
-                  <div><dt>Status</dt><dd>Open source · Apache-2.0</dd></div>
+                  <div><dt>Status</dt><dd>v1 complete · Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-conduit">GitHub<span class="visually-hidden"> for Conduit</span> <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
               </div>
@@ -384,7 +391,7 @@
               <figcaption>Agent to Conduit to provider APIs, with the token fetched from CredVault.<span class="pv-hint"> Tap to open it full size.</span></figcaption>
             </figure>
           </article>
-          <article class="slide project" id="credvault" role="group" aria-roledescription="slide" aria-label="6 of 6: CredVault">
+          <article class="project card" id="credvault" aria-labelledby="credvault-name">
             <div class="project-head">
               <div class="project-title">
                 <p class="label label-sub"><span class="label-num">02.6</span> Credentials</p>
@@ -393,8 +400,8 @@
               </div>
               <div class="project-body">
                 <div class="project-case">
-                  <p><span class="case-k">Problem</span>Apps and agents that act for many users have to hold each user’s tokens and keep them valid.</p>
-                  <p><span class="case-k">Approach</span>CredVault stores per-user OAuth tokens and API keys for many providers, encrypted at rest, and keeps them valid through expiry, rotation and revocation. Ask for a user’s token at a provider and you get one back, or a clear reason why not.</p>
+                  <p><span class="case-k">Problem</span>Apps and agents acting for many users must hold each user’s tokens and keep them valid.</p>
+                  <p><span class="case-k">Approach</span>It stores per-user OAuth tokens and API keys encrypted at rest, keeps them fresh, and returns a valid token or a clear reason why not.</p>
                 </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Open source · Apache-2.0</dd></div>
@@ -409,7 +416,6 @@
               <figcaption>Conduit asks for a token; CredVault returns a valid one and refreshes it with the provider.<span class="pv-hint"> Tap to open it full size.</span></figcaption>
             </figure>
           </article>
-          </div>
         </div>
       </div>
     </section>
@@ -417,65 +423,22 @@
     <section class="section group-head" id="experiments" aria-labelledby="experiments-heading">
       <div class="container">
         <div class="section-head">
-          <p class="label"><span class="label-num">03</span> Experiments</p>
-          <h2 id="experiments-heading" class="display-d1">Other work from the lab</h2>
-          <p class="intro">Experiments, not launched products, each with a plain status. FormIt and Waypoint are open source with code to read; DrawIt is coming soon as open source.</p>
+          <p class="label"><span class="label-num">03</span> Other work</p>
+          <h2 id="experiments-heading" class="display-d1">Other work</h2>
+          <p class="intro">Experiments from the lab. Each has a plain status and a link to its code, documentation or demo.</p>
         </div>
-        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Experiments">
-          <div class="carousel-bar">
-            <ul class="carousel-tabs" aria-label="Experiments: jump to a project"><li><a href="#drawit" data-slide="0">DrawIt</a></li><li><a href="#formit" data-slide="1">FormIt</a></li><li><a href="#waypoint" data-slide="2">Waypoint</a></li></ul>
-            <div class="carousel-ctrl" hidden>
-              <p class="carousel-count" aria-live="polite" aria-atomic="true"><span class="visually-hidden">Experiments: project </span><span class="cc-now">01</span> / 03</p>
-              <button class="carousel-btn" type="button" data-dir="-1" aria-label="Previous project"><span aria-hidden="true">←</span></button>
-              <button class="carousel-btn" type="button" data-dir="1" aria-label="Next project"><span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-          <div class="carousel-track" tabindex="0" aria-label="Experiments slides. Use the arrow keys to move between projects.">
-          <article class="slide project" id="drawit" role="group" aria-roledescription="slide" aria-label="1 of 3: DrawIt">
+        <div class="card-grid">
+          <article class="project card" id="formit" aria-labelledby="formit-name">
             <div class="project-head">
               <div class="project-title">
-                <p class="label label-sub"><span class="label-num">03.1</span> Agent and human interaction</p>
-                <h3 id="drawit-name" class="display-d2">DrawIt</h3>
-                <p class="project-line">A canvas you and the model both edit.</p>
-              </div>
-              <div class="project-body">
-                <div class="project-case">
-                  <p><span class="case-k">Problem</span>Getting a diagram out of your head and onto a canvas you can still edit.</p>
-                  <p><span class="case-k">Approach</span>From thoughts to form. Describe the diagram in chat and the agent builds it on the canvas; then you change it by hand. It works with a local or a cloud agent.</p>
-                </div>
-                <dl class="project-facts">
-                  <div><dt>Status</dt><dd><span class="badge">Coming soon as open source</span></dd></div>
-                  <div><dt>Links</dt><dd><span class="pf-muted">Not public yet</span></dd></div>
-                </dl>
-              </div>
-            </div>
-            <figure class="project-visual pv-shot">
-              <div class="pv-frame">
-                <picture class="only-dark">
-                          <source type="image/avif" srcset="/assets/drawit/drawit-dark-1200.avif 1200w, /assets/drawit/drawit-dark.avif 2400w" sizes="(max-width: 1280px) calc(100vw - 40px), 1200px">
-                          <source type="image/webp" srcset="/assets/drawit/drawit-dark-1200.webp 1200w, /assets/drawit/drawit-dark.webp 2400w" sizes="(max-width: 1280px) calc(100vw - 40px), 1200px">
-                          <img class="pv-shot" src="/assets/drawit/drawit-dark.png" width="2400" height="1453" loading="lazy" decoding="async" alt="The DrawIt editor in dark mode: a grid canvas with a getting-started card, a top toolbar, a bottom tool bar with the AI button, and a side panel where you describe a diagram for the agent to build.">
-                        </picture>
-                        <picture class="only-light">
-                          <source type="image/avif" srcset="/assets/drawit/drawit-light-1200.avif 1200w, /assets/drawit/drawit-light.avif 2400w" sizes="(max-width: 1280px) calc(100vw - 40px), 1200px">
-                          <source type="image/webp" srcset="/assets/drawit/drawit-light-1200.webp 1200w, /assets/drawit/drawit-light.webp 2400w" sizes="(max-width: 1280px) calc(100vw - 40px), 1200px">
-                          <img class="pv-shot" src="/assets/drawit/drawit-light.png" width="2400" height="1453" loading="lazy" decoding="async" alt="The DrawIt editor in light mode: a grid canvas with a getting-started card, a top toolbar, a bottom tool bar with the AI button, and a side panel where you describe a diagram for the agent to build.">
-                        </picture>
-              </div>
-              <figcaption>The DrawIt editor: an empty canvas with the agent panel open.</figcaption>
-            </figure>
-          </article>
-          <article class="slide project" id="formit" role="group" aria-roledescription="slide" aria-label="2 of 3: FormIt">
-            <div class="project-head">
-              <div class="project-title">
-                <p class="label label-sub"><span class="label-num">03.2</span> Forms</p>
+                <p class="label label-sub"><span class="label-num">03.1</span> Forms</p>
                 <h3 id="formit-name" class="display-d2">FormIt</h3>
                 <p class="project-line">A form builder for surveys and questionnaires.</p>
               </div>
               <div class="project-body">
                 <div class="project-case">
-                  <p><span class="case-k">Problem</span>Surveys and questionnaires need several pages, a few question types and an easy way to share them.</p>
-                  <p><span class="case-k">Approach</span>Build multi-page forms from text, single-choice and multiple-choice questions, preview them as you go, and share them by public link. Each form moves from draft to published to archived, and submissions are tracked per form.</p>
+                  <p><span class="case-k">Problem</span>Surveys need several pages, a few question types and an easy way to share them.</p>
+                  <p><span class="case-k">Approach</span>Build multi-page forms, preview as you go, share by public link and track submissions per form.</p>
                 </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Experiment · Apache-2.0</dd></div>
@@ -490,17 +453,17 @@
               <figcaption>Pages of questions, then a public link: draft, published, archived.<span class="pv-hint"> Tap to open it full size.</span></figcaption>
             </figure>
           </article>
-          <article class="slide project" id="waypoint" role="group" aria-roledescription="slide" aria-label="3 of 3: Waypoint">
+          <article class="project card" id="waypoint" aria-labelledby="waypoint-name">
             <div class="project-head">
               <div class="project-title">
-                <p class="label label-sub"><span class="label-num">03.3</span> Career research</p>
+                <p class="label label-sub"><span class="label-num">03.2</span> Career research</p>
                 <h3 id="waypoint-name" class="display-d2">Waypoint</h3>
                 <p class="project-line">A desktop app for researching your next role.</p>
               </div>
               <div class="project-body">
                 <div class="project-case">
-                  <p><span class="case-k">Problem</span>Looking for your next role means sifting many openings and keeping track of why each one fits.</p>
-                  <p><span class="case-k">Approach</span>Bring your experience, preferences and ambitions; Waypoint finds direct-fit, adjacent and stretch openings, each with source evidence and next steps. The workspace stays on your computer, and research runs through your own Codex CLI.</p>
+                  <p><span class="case-k">Problem</span>Job hunting means sifting many openings and tracking why each one fits.</p>
+                  <p><span class="case-k">Approach</span>It finds direct-fit, adjacent and stretch roles with source evidence, on your computer, through your own Codex CLI.</p>
                 </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Experiment · Apache-2.0</dd></div>
@@ -515,15 +478,46 @@
               <figcaption>A local profile, sourced research, then direct, adjacent and stretch roles.<span class="pv-hint"> Tap to open it full size.</span></figcaption>
             </figure>
           </article>
-          </div>
         </div>
       </div>
     </section>
 <!-- PROJECTS:END -->
 
+    <section class="section" id="approach" aria-labelledby="approach-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="label"><span class="label-num">04</span> Approach</p>
+          <h2 id="approach-heading" class="display-d1">Research through engineering</h2>
+          <p class="intro">We start with problems, not technology demonstrations. We explore an idea, test it in a working system, understand its limits and improve it until it is useful. We favour working software, clear technical decisions and measurable behaviour over impressive demonstrations.</p>
+        </div>
+        <div class="cells cells-4">
+          <article class="cell">
+            <p class="cell-num" aria-hidden="true">01</p>
+            <h3 class="display-d3">Build to learn</h3>
+            <p>Test ideas in running systems.</p>
+          </article>
+          <article class="cell">
+            <p class="cell-num" aria-hidden="true">02</p>
+            <h3 class="display-d3">Engineer for reality</h3>
+            <p>Account for security, performance and failure.</p>
+          </article>
+          <article class="cell">
+            <p class="cell-num" aria-hidden="true">03</p>
+            <h3 class="display-d3">Keep people involved</h3>
+            <p>Make behaviour inspectable and controllable.</p>
+          </article>
+          <article class="cell">
+            <p class="cell-num" aria-hidden="true">04</p>
+            <h3 class="display-d3">Share what works</h3>
+            <p>Publish reusable code and document limitations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section hire" id="hire" aria-labelledby="hire-heading">
       <div class="container hire-inner">
-        <p class="label"><span class="label-num">04</span> Work with us</p>
+        <p class="label"><span class="label-num">05</span> Work with us</p>
         <h2 id="hire-heading" class="display-d1">Have a problem worth building something for?</h2>
         <p class="intro">We work with teams developing AI-native products, bringing agents into existing workflows, and solving hard engineering problems around agent execution and integration.</p>
         <ul class="hire-list" aria-label="Ways to work with us">
@@ -531,7 +525,7 @@
           <li><span class="hire-k">Engineer agent systems</span>Design and build agent execution, tools, integrations and security boundaries.</li>
           <li><span class="hire-k">Explore a difficult problem</span>Prototype with emerging technology and test whether it solves a real problem.</li>
         </ul>
-        <p class="intro">Bring us an idea, a technical challenge or an existing system. Founder-led and small: we say up front what is in scope and what it will take.</p>
+        <p class="intro">Bring us an idea, a technical challenge or an existing system. We’ll work out what is worth building, how to approach it and what it will take to deliver.</p>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:dev@chamuka.ai?subject=Work%20with%20Chamuka%20Labs">Tell us what you're building <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://github.com/chamuka-labs">See the code <span class="arrow" aria-hidden="true">↗</span></a>
@@ -595,75 +589,6 @@
       });
       apply(current());
       btn.hidden = false;
-    })();
-  </script>
-  <script>
-    /* Project carousels: native scroll-snap; this adds prev/next, a counter, current-tab state and anchor sync. */
-    (function () {
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-      var carousels = [];
-      document.querySelectorAll('.carousel').forEach(function (root) {
-        var track = root.querySelector('.carousel-track');
-        var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
-        var tabs = Array.prototype.slice.call(root.querySelectorAll('.carousel-tabs a'));
-        var ctrl = root.querySelector('.carousel-ctrl');
-        var now = root.querySelector('.cc-now');
-        var prev = root.querySelector('[data-dir="-1"]'), next = root.querySelector('[data-dir="1"]');
-        var current = -1;
-        function behavior() { return reduce.matches ? 'auto' : 'smooth'; }
-        function offsetOf(i) { return slides[i].offsetLeft - slides[0].offsetLeft; }
-        function go(i, instant) {
-          i = Math.max(0, Math.min(slides.length - 1, i));
-          track.scrollTo({ left: offsetOf(i), behavior: instant ? 'auto' : behavior() });
-          set(i);
-        }
-        function set(i) {
-          if (i === current) return;
-          current = i;
-          now.textContent = String(i + 1).padStart(2, '0');
-          tabs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
-          prev.disabled = i === 0; next.disabled = i === slides.length - 1;
-        }
-        function nearest() {
-          var x = track.scrollLeft, best = 0, d = Infinity;
-          slides.forEach(function (s, k) { var dd = Math.abs(offsetOf(k) - x); if (dd < d) { d = dd; best = k; } });
-          if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) best = slides.length - 1;
-          return best;
-        }
-        var raf = 0;
-        track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { set(nearest()); }); }, { passive: true });
-        prev.addEventListener('click', function () { go(current - 1); });
-        next.addEventListener('click', function () { go(current + 1); });
-        tabs.forEach(function (t, k) {
-          t.addEventListener('click', function (e) {
-            e.preventDefault(); go(k);
-            if (history.replaceState) history.replaceState(null, '', '#' + slides[k].id);
-          });
-        });
-        root.addEventListener('keydown', function (e) {
-          if (e.target.closest('input, textarea, select')) return;
-          if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
-          else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
-          else if (e.key === 'Home' && e.target === track) { e.preventDefault(); go(0); }
-          else if (e.key === 'End' && e.target === track) { e.preventDefault(); go(slides.length - 1); }
-        });
-        track.addEventListener('focusin', function (e) {
-          var s = e.target.closest('.slide'); if (s) { var k = slides.indexOf(s); if (k !== current) go(k, true); }
-        });
-        ctrl.hidden = false; root.classList.add('is-enhanced');
-        set(0);
-        carousels.push({ root: root, slides: slides, go: go });
-      });
-      function fromHash(instant) {
-        var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
-        carousels.forEach(function (c) {
-          c.slides.forEach(function (s, k) {
-            if (s.id === id) { c.go(k, true); c.root.scrollIntoView({ behavior: instant || reduce.matches ? 'auto' : 'smooth', block: 'start' }); }
-          });
-        });
-      }
-      window.addEventListener('hashchange', function () { fromHash(false); });
-      if (location.hash) window.addEventListener('load', function () { setTimeout(function () { fromHash(true); }, 0); });
     })();
   </script>
 </body>
