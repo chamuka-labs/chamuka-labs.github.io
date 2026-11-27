@@ -248,8 +248,8 @@
       <div class="container">
         <div class="section-head">
           <p class="label"><span class="label-num">02</span> Experiments</p>
-          <h2 id="experiments-heading" class="display-d1">Experiments</h2>
-          <p class="intro">Experiments, not launched products. Each one tests a single idea.</p>
+          <h2 id="experiments-heading" class="display-d1">One idea at a time</h2>
+          <p class="intro">Experiments, not launched products. FormIt and Waypoint are open source; DrawIt is coming soon as open source.</p>
         </div>
         <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Experiments">
           <div class="carousel-bar">
@@ -269,7 +269,10 @@
                 <p class="project-line">A canvas you and the model both edit.</p>
               </div>
               <div class="project-body">
-                <p>From thoughts to form. Describe a diagram in chat and the agent builds it on the canvas; then you change it by hand. It works with a local or a cloud agent.</p>
+                <div class="project-case">
+                  <p><span class="case-k">Problem</span>Getting a diagram out of your head and onto a canvas you can still edit.</p>
+                  <p><span class="case-k">Approach</span>From thoughts to form. Describe the diagram in chat and the agent builds it on the canvas; then you change it by hand. It works with a local or a cloud agent.</p>
+                </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd><span class="badge">Coming soon as open source</span></dd></div>
                   <div><dt>Links</dt><dd><span class="pf-muted">Not public yet</span></dd></div>
@@ -300,7 +303,10 @@
                 <p class="project-line">A form builder for surveys and questionnaires.</p>
               </div>
               <div class="project-body">
-                <p>Build multi-page forms from text, single-choice and multiple-choice questions, preview them as you go, and share them by public link. Each form moves from draft to published to archived, and submissions are tracked per form.</p>
+                <div class="project-case">
+                  <p><span class="case-k">Problem</span>Surveys and questionnaires need several pages, a few question types and an easy way to share them.</p>
+                  <p><span class="case-k">Approach</span>Build multi-page forms from text, single-choice and multiple-choice questions, preview them as you go, and share them by public link. Each form moves from draft to published to archived, and submissions are tracked per form.</p>
+                </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Experiment · Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-formit">GitHub<span class="visually-hidden"> for FormIt</span> <span aria-hidden="true">↗</span></a> <a href="https://chamuka-formit.vercel.app">Live demo<span class="visually-hidden"> for FormIt</span> <span aria-hidden="true">↗</span></a></dd></div>
@@ -322,7 +328,10 @@
                 <p class="project-line">A desktop app for researching your next role.</p>
               </div>
               <div class="project-body">
-                <p>Bring your experience, preferences and ambitions; Waypoint finds direct-fit, adjacent and stretch openings, each with source evidence and next steps. The workspace is stored on your computer, and research runs through your own Codex CLI.</p>
+                <div class="project-case">
+                  <p><span class="case-k">Problem</span>Looking for your next role means sifting many openings and keeping track of why each one fits.</p>
+                  <p><span class="case-k">Approach</span>Bring your experience, preferences and ambitions; Waypoint finds direct-fit, adjacent and stretch openings, each with source evidence and next steps. The workspace stays on your computer, and research runs through your own Codex CLI.</p>
+                </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Experiment · Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-waypoint">GitHub<span class="visually-hidden"> for Waypoint</span> <span aria-hidden="true">↗</span></a> <a href="https://chamuka-labs.github.io/chamuka-waypoint/">Site<span class="visually-hidden"> for Waypoint</span> <span aria-hidden="true">↗</span></a></dd></div>
@@ -345,7 +354,7 @@
       <div class="container">
         <div class="section-head">
           <p class="label"><span class="label-num">03</span> Tools for agents</p>
-          <h2 id="tools-heading" class="display-d1">Tools for agents</h2>
+          <h2 id="tools-heading" class="display-d1">Give agents room, not your keys</h2>
           <p class="intro">Infrastructure for running agents safely: where their code runs, how they call APIs and where their credentials live. All Apache-2.0. The diagrams follow each README.</p>
         </div>
         <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Tools for agents">
@@ -366,7 +375,10 @@
                 <p class="project-line">A disposable Linux VM for your coding agent, on macOS.</p>
               </div>
               <div class="project-body">
-                <p>Coding agents install packages, run model output and read pages that can carry prompt injection. Vmette sends that work to a hardware-isolated Linux VM with its own kernel: it boots in about a second, sees only the folders you share, and has no network until you pass <code>--net</code>. It is also an MCP server, so an agent host needs one line of config.</p>
+                <div class="project-case">
+                  <p><span class="case-k">Problem</span>Coding agents install packages, run model output and read pages that can carry prompt injection, all on your machine.</p>
+                  <p><span class="case-k">Approach</span>Vmette sends that work to a hardware-isolated Linux VM with its own kernel. It boots in about a second, sees only the folders you share, and has no network until you pass <code>--net</code>. It is also an MCP server, so an agent host needs one line of config.</p>
+                </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-vmette">GitHub<span class="visually-hidden"> for Vmette</span> <span aria-hidden="true">↗</span></a> <a href="https://chamuka-labs.github.io/chamuka-vmette/">Docs<span class="visually-hidden"> for Vmette</span> <span aria-hidden="true">↗</span></a></dd></div>
@@ -388,7 +400,10 @@
                 <p class="project-line">One API for agents to call third-party services.</p>
               </div>
               <div class="project-body">
-                <p>Each integration is a set of manifests (endpoint, input schema, auth and output), not new code. Agents reach the actions as function-calling tools or over MCP. Conduit stores no credentials; it asks CredVault for a valid token when it makes the call.</p>
+                <div class="project-case">
+                  <p><span class="case-k">Problem</span>Agents need to call many third-party services, without new code or stored secrets for each one.</p>
+                  <p><span class="case-k">Approach</span>Each integration is a set of manifests (endpoint, input schema, auth and output), not new code. Agents reach the actions as function-calling tools or over MCP. Conduit stores no credentials; it asks CredVault for a valid token when it makes the call.</p>
+                </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-conduit">GitHub<span class="visually-hidden"> for Conduit</span> <span aria-hidden="true">↗</span></a></dd></div>
@@ -410,7 +425,10 @@
                 <p class="project-line">A credential vault for apps and agents that act on behalf of many users.</p>
               </div>
               <div class="project-body">
-                <p>It stores per-user OAuth tokens and API keys for many providers, encrypted at rest, and keeps them valid through expiry, rotation and revocation. Ask for a token for a user at a provider and you get one back, or a clear reason why not.</p>
+                <div class="project-case">
+                  <p><span class="case-k">Problem</span>Apps and agents that act for many users have to hold each user’s tokens and keep them valid.</p>
+                  <p><span class="case-k">Approach</span>CredVault stores per-user OAuth tokens and API keys for many providers, encrypted at rest, and keeps them valid through expiry, rotation and revocation. Ask for a user’s token at a provider and you get one back, or a clear reason why not.</p>
+                </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-credvault">GitHub<span class="visually-hidden"> for CredVault</span> <span aria-hidden="true">↗</span></a></dd></div>
@@ -432,7 +450,10 @@
                 <p class="project-line">Runs Claude Code sessions unattended.</p>
               </div>
               <div class="project-body">
-                <p>It waits out rate limits and resumes, loops a worker against a check until the check passes, and scores the result against a spec. The subcommands compose in a YAML pipeline. The binary is still called <code>claude-run</code>.</p>
+                <div class="project-case">
+                  <p><span class="case-k">Problem</span>Long Claude Code sessions stop at rate limits, and someone still has to check the result.</p>
+                  <p><span class="case-k">Approach</span>Agent Run waits out rate limits and resumes, loops a worker against a check until the check passes, and scores the result against a spec. The subcommands compose in a YAML pipeline. The binary is still called <code>claude-run</code>.</p>
+                </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-agent-run">GitHub<span class="visually-hidden"> for Agent Run</span> <span aria-hidden="true">↗</span></a></dd></div>
@@ -454,7 +475,10 @@
                 <p class="project-line">Reusable skills for Claude Code.</p>
               </div>
               <div class="project-body">
-                <p>A plugin of agent skills: techniques, patterns and reference guides. Each skill is a <code>SKILL.md</code> with YAML frontmatter and instructions, following the Agent Skills specification. Install it with one <code>claude plugin add</code> command.</p>
+                <div class="project-case">
+                  <p><span class="case-k">Problem</span>Techniques, patterns and reference guides are easy to lose between Claude Code projects.</p>
+                  <p><span class="case-k">Approach</span>A plugin of agent skills. Each skill is a <code>SKILL.md</code> with YAML frontmatter and instructions, following the Agent Skills specification. Install it with one <code>claude plugin add</code> command.</p>
+                </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-skills">GitHub<span class="visually-hidden"> for Skills</span> <span aria-hidden="true">↗</span></a></dd></div>
@@ -476,7 +500,10 @@
                 <p class="project-line">Short-lived container sandboxes with tiered isolation.</p>
               </div>
               <div class="project-body">
-                <p>A hard fork of jamsocket/plane that starts OCI containers on demand. It adds an in-sandbox HTTP daemon, an egress proxy, base images (one with a desktop) and operator tooling, plus TypeScript and Python SDKs.</p>
+                <div class="project-case">
+                  <p><span class="case-k">Problem</span>Agents need sandboxes that start on demand, live briefly and are only as open as the task needs.</p>
+                  <p><span class="case-k">Approach</span>A hard fork of jamsocket/plane that starts OCI containers on demand. It adds an in-sandbox HTTP daemon, an egress proxy, base images (one with a desktop) and operator tooling, plus TypeScript and Python SDKs.</p>
+                </div>
                 <dl class="project-facts">
                   <div><dt>Status</dt><dd>Apache-2.0</dd></div>
                   <div><dt>Links</dt><dd><a href="https://github.com/chamuka-labs/chamuka-plane">GitHub<span class="visually-hidden"> for Plane</span> <span aria-hidden="true">↗</span></a></dd></div>
@@ -500,7 +527,12 @@
       <div class="container hire-inner">
         <p class="label"><span class="label-num">04</span> Work with us</p>
         <h2 id="hire-heading" class="display-d1">Hire us<span class="sub">We build AI-native products and agent tooling for teams</span></h2>
-        <p class="intro">We work the way the lab does. Bring a product to ship, a method to get running, or agents that need sandboxing and credential handling. Founder-led and small, and we say up front what is in scope.</p>
+        <ul class="hire-list" aria-label="What you can bring us">
+          <li><span class="cell-num" aria-hidden="true">A</span>A product to ship, with the model working inside it</li>
+          <li><span class="cell-num" aria-hidden="true">B</span>A method to get running in a real system</li>
+          <li><span class="cell-num" aria-hidden="true">C</span>Agents that need sandboxing and credential handling</li>
+        </ul>
+        <p class="intro">We work the way the lab does: founder-led and small, and we say up front what is in scope. To start, send a few lines on what you want built and by when.</p>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:dev@chamuka.ai?subject=Work%20with%20Chamuka%20Labs">Email dev@chamuka.ai <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://github.com/chamuka-labs">See the work <span class="arrow" aria-hidden="true">↗</span></a>
