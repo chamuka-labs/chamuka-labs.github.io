@@ -5,38 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found · Chamuka Labs</title>
   <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#12100E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F2EAD9" media="(prefers-color-scheme: light)">
+  <script>
+    /* Daybreak theme: apply a saved choice before first paint. No saved choice (or JS off) = system. */
+    (function () {
+      try {
+        var t = localStorage.getItem('db-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+          var c = t === 'light' ? '#F2EAD9' : '#12100E';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c); });
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon-32.svg">
   <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/vendor/tokens.css">
+  <link rel="stylesheet" href="/vendor/daybreak-v2.css">
   <link rel="stylesheet" href="/site.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="container">
-      <a href="/" aria-label="Chamuka Labs home">
-        <img class="lockup lockup-light" src="/assets/lockup-horizontal.svg" alt="Chamuka Labs" width="188" height="48">
-        <img class="lockup lockup-dark" src="/assets/lockup-horizontal-mono-light.svg" alt="" width="188" height="48">
+    <div class="container header-row">
+      <a class="brand" href="/" aria-label="Chamuka Labs home">
+        <img class="only-dark" src="/assets/v2/lockup-horizontal-dark.svg" alt="Chamuka Labs" width="157" height="40"><img class="only-light" src="/assets/v2/light/lockup-horizontal-light.svg" alt="Chamuka Labs" width="157" height="40">
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="/#hire">Hire us</a>
         <a href="https://github.com/chamuka-labs">GitHub</a>
-        <a class="nav-accent" href="https://chamuka.ai">chamuka.ai</a>
+        <a class="btn btn-primary btn-sm" href="/#hire">Hire us</a>
       </nav>
+      <button class="theme-toggle" type="button" hidden aria-describedby="theme-help">
+        <span class="theme-toggle-icon" aria-hidden="true"></span><span class="theme-toggle-prefix">Theme: </span><span class="theme-toggle-text">System</span>
+      </button>
+      <span id="theme-help" class="visually-hidden">Cycles system, light and dark.</span>
     </div>
   </header>
-  <main id="main" class="container">
-    <section class="hero hero-simple">
-      <div class="hero-copy">
-        <p class="hero-kicker">404</p>
-        <h1>Page not found</h1>
-        <div class="hero-actions">
-          <a class="button button-primary" href="/">Back to Chamuka Labs</a>
-        </div>
-      </div>
-    </section>
+  <main id="main" class="container notfound">
+    <p class="label"><span class="label-num">404</span> Not found</p>
+    <h1 class="display-mega">Page not found</h1>
+    <a class="btn btn-primary" href="/">Back to Chamuka Labs <span class="arrow" aria-hidden="true">→</span></a>
   </main>
+  <script>
+    /* Daybreak theme toggle: system -> light -> dark. Stored in localStorage as db-theme. */
+    (function () {
+      var btn = document.querySelector('.theme-toggle');
+      if (!btn) return;
+      var root = document.documentElement;
+      var order = ['system', 'light', 'dark'];
+      var names = { system: 'System', light: 'Light', dark: 'Dark' };
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      var mq = window.matchMedia('(prefers-color-scheme: light)');
+      function current() {
+        var t = null;
+        try { t = localStorage.getItem('db-theme'); } catch (e) {}
+        return t === 'light' || t === 'dark' ? t : 'system';
+      }
+      function apply(mode) {
+        if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+        var light = mode === 'light' || (mode === 'system' && mq.matches);
+        metas.forEach(function (m) {
+          if (mode === 'system') m.setAttribute('content', m.media.indexOf('light') > -1 ? '#F2EAD9' : '#12100E');
+          else m.setAttribute('content', light ? '#F2EAD9' : '#12100E');
+        });
+        btn.setAttribute('data-mode', mode);
+        btn.querySelector('.theme-toggle-text').textContent = names[mode];
+      }
+      btn.addEventListener('click', function () {
+        var next = order[(order.indexOf(current()) + 1) % order.length];
+        try { if (next === 'system') localStorage.removeItem('db-theme'); else localStorage.setItem('db-theme', next); } catch (e) {}
+        apply(next);
+      });
+      apply(current());
+      btn.hidden = false;
+    })();
+  </script>
 </body>
 </html>

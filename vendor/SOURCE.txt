@@ -1,4 +1,3 @@
-Generated from chamuka-labs/chamuka-design@48a8df12547d9dd79a138953b6c4ec16be9fe45b
-packages/tokens/src/build.ts and packages/tokens/src/tokens/*
-@chamuka/tokens 0.1.0
-Brand SVG lockups and marks copied from brand/svg on that commit.
+Daybreak v2: vendor/daybreak-v2.css is copied from chamuka-labs/chamuka-design brand/daybreak-v2/tokens.css.
+The @font-face rules moved to /fonts/fonts.css.
+Lockup and mark: assets/v2/ (dark) and assets/v2/light/ (light), from brand/svg.

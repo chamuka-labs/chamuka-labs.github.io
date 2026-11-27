@@ -23,8 +23,25 @@
   <meta name="twitter:title" content="Chamuka Labs">
   <meta name="twitter:description" content="Applied AI lab. We ship products, put research to work, and build tools for agents.">
   <meta name="twitter:image" content="https://chamuka-labs.github.io/og-image.png">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#12100E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F2EAD9" media="(prefers-color-scheme: light)">
+  <script>
+    /* Daybreak theme: apply a saved choice before first paint. No saved choice (or JS off) = system. */
+    (function () {
+      try {
+        var t = localStorage.getItem('db-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+          var c = t === 'light' ? '#F2EAD9' : '#12100E';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c); });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="/fonts/files/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/vendor/tokens.css">
+  <link rel="stylesheet" href="/vendor/daybreak-v2.css">
   <link rel="stylesheet" href="/site.css">
   <script type="application/ld+json">
 {
@@ -148,258 +165,374 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="container">
-      <a href="/" aria-label="Chamuka Labs home">
-        <img class="lockup lockup-light" src="/assets/lockup-horizontal.svg" alt="Chamuka Labs" width="188" height="48">
-        <img class="lockup lockup-dark" src="/assets/lockup-horizontal-mono-light.svg" alt="" width="188" height="48">
+    <div class="container header-row">
+      <a class="brand" href="/" aria-label="Chamuka Labs home">
+        <img class="only-dark" src="/assets/v2/lockup-horizontal-dark.svg" alt="Chamuka Labs" width="157" height="40"><img class="only-light" src="/assets/v2/light/lockup-horizontal-light.svg" alt="Chamuka Labs" width="157" height="40">
       </a>
       <nav class="nav nav-desktop" aria-label="Primary">
         <a href="#what-we-do">What we do</a>
         <a href="#experiments">Experiments</a>
         <a href="#tools">Tools</a>
         <a href="#open-source">Open source</a>
-        <a class="nav-accent" href="#hire">Hire us</a>
         <a href="https://github.com/chamuka-labs">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="#hire">Hire us</a>
       </nav>
+      <button class="theme-toggle" type="button" hidden aria-describedby="theme-help">
+        <span class="theme-toggle-icon" aria-hidden="true"></span><span class="theme-toggle-prefix">Theme: </span><span class="theme-toggle-text">System</span>
+      </button>
+      <span id="theme-help" class="visually-hidden">Cycles system, light and dark.</span>
       <details class="nav-menu">
         <summary>Menu</summary>
-        <nav class="nav" aria-label="Primary">
+        <nav class="nav-mobile" aria-label="Primary mobile">
           <a href="#what-we-do">What we do</a>
           <a href="#experiments">Experiments</a>
           <a href="#tools">Tools</a>
           <a href="#open-source">Open source</a>
-          <a class="nav-accent" href="#hire">Hire us</a>
           <a href="https://github.com/chamuka-labs">GitHub</a>
+          <a class="btn btn-primary" href="#hire">Hire us</a>
         </nav>
       </details>
     </div>
   </header>
+
   <main id="main">
-    <div class="container">
-      <section class="hero" aria-labelledby="hero-heading">
-        <div class="hero-copy">
-          <p class="hero-kicker">Applied AI lab</p>
-          <h1 id="hero-heading">Chamuka Labs is an applied AI lab: we ship AI-native products, put research into practice, and build tools for AI agents.</h1>
-          <p class="hero-lead">Founder-led. Public work is Apache-2.0. Daybreak is the design system — morning paper, ember sun, gold on the horizon.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="mailto:dev@chamuka.ai?subject=Work%20with%20Chamuka%20Labs">Hire us</a>
-            <a class="button button-outline" href="https://github.com/chamuka-labs">Open on GitHub</a>
-          </div>
-        </div>
-        <figure class="hero-visual">
-          <img src="/assets/illustrations/daybreak-hero.svg" width="720" height="520" alt="Geometric daybreak: an ember sun over a slate horizon and gold bar, with acacia silhouettes on morning paper.">
-          <figcaption>Daybreak. The mark is a sun that has cleared the horizon.</figcaption>
-        </figure>
-      </section>
-    </div>
-
-    <section class="band band-mist" id="what-we-do" aria-labelledby="what-heading">
+    <section class="hero" aria-labelledby="hero-heading">
       <div class="container">
-        <h2 id="what-heading">What we do</h2>
-        <p class="section-intro">Three lines of work. Products you can run, engineering that puts research into practice, and tools so agents can act without inheriting the host.</p>
-        <div class="grid grid-3">
-          <article class="card">
-            <div class="card-tick" aria-hidden="true"></div>
-            <h3 class="card-title">Products</h3>
-            <p class="card-desc">We ship AI-native products. The model is in the artefact — a shared canvas, a form, a research workspace — not a chat panel glued to the side.</p>
+        <p class="label"><span class="label-num">00</span> Chamuka Labs</p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-heading" class="display-hero">Applied AI lab.</h1>
+            <p class="hero-lead">We ship products, put research to work, and build tools for agents.</p>
+            <p class="hero-body">Chamuka Labs is an applied AI lab: we ship AI-native products, put research into practice, and build tools for AI agents. Founder-led. Public work is Apache-2.0.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="mailto:dev@chamuka.ai?subject=Work%20with%20Chamuka%20Labs">Hire us <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="https://github.com/chamuka-labs">Open on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="hero-media">
+            <picture>
+              <source type="image/avif" srcset="/assets/v2/hero/hero-576.avif 576w, /assets/v2/hero/hero-864.avif 864w, /assets/v2/hero/hero-1152.avif 1152w" sizes="(max-width: 900px) calc(100vw - 40px), 480px">
+              <source type="image/webp" srcset="/assets/v2/hero/hero-576.webp 576w, /assets/v2/hero/hero-864.webp 864w, /assets/v2/hero/hero-1152.webp 1152w" sizes="(max-width: 900px) calc(100vw - 40px), 480px">
+              <img src="/assets/v2/hero/hero-1152.jpg" srcset="/assets/v2/hero/hero-576.jpg 576w, /assets/v2/hero/hero-864.jpg 864w, /assets/v2/hero/hero-1152.jpg 1152w" sizes="(max-width: 900px) calc(100vw - 40px), 480px" width="1152" height="864" fetchpriority="high" decoding="async" alt="Morning light across a workshop desk with a sketchbook of geometric drawings, a laptop and a compass.">
+            </picture>
+          </figure>
+        </div>
+        <ol class="index-strip" aria-label="On this page">
+          <li><a href="#what-we-do"><span class="label-num">01</span> What we do</a></li>
+          <li><a href="#experiments"><span class="label-num">02</span> Experiments</a></li>
+          <li><a href="#tools"><span class="label-num">03</span> Tools for agents</a></li>
+          <li><a href="#open-source"><span class="label-num">04</span> Open source</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="what-we-do" aria-labelledby="what-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="label"><span class="label-num">01</span> What we do</p>
+          <h2 id="what-heading" class="display-d1">Three lines of work</h2>
+          <p class="intro">Products you can run, engineering that puts research into practice, and tools so agents can act without inheriting the host.</p>
+        </div>
+        <div class="cells cells-3">
+          <article class="cell">
+            <p class="cell-num" aria-hidden="true">A</p>
+            <h3 class="display-d3">Products</h3>
+            <p>We ship AI-native products. The model is in the artefact — a shared canvas, a form, a research workspace — not a chat panel glued to the side.</p>
           </article>
-          <article class="card">
-            <div class="card-tick" aria-hidden="true"></div>
-            <h3 class="card-title">Applied research</h3>
-            <p class="card-desc">Research here means applied engineering: take a method, put it in a running system, keep the boundary honest. No papers, no leaderboards, no evaluation claims.</p>
+          <article class="cell">
+            <p class="cell-num" aria-hidden="true">B</p>
+            <h3 class="display-d3">Applied research</h3>
+            <p>Research here means applied engineering: take a method, put it in a running system, keep the boundary honest. No papers, no leaderboards, no evaluation claims.</p>
           </article>
-          <article class="card">
-            <div class="card-tick" aria-hidden="true"></div>
-            <h3 class="card-title">Tools for agents</h3>
-            <p class="card-desc">Isolation, credentials, skills, and runtimes. The work an agent should not do on your laptop stays in a VM, a vault, or a declared action.</p>
+          <article class="cell">
+            <p class="cell-num" aria-hidden="true">C</p>
+            <h3 class="display-d3">Tools for agents</h3>
+            <p>Isolation, credentials, skills, and runtimes. The work an agent should not do on your laptop stays in a VM, a vault, or a declared action.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="band" id="experiments" aria-labelledby="experiments-heading">
+    <section class="section" id="experiments" aria-labelledby="experiments-heading">
       <div class="container">
-        <h2 id="experiments-heading">Experiments</h2>
-        <p class="section-intro">These are experiments, not launched products. DrawIt is the one about a person and a model editing the same board.</p>
-
-        <div class="group" aria-labelledby="agent-human-heading">
-          <h3 class="group-label" id="agent-human-heading">Agent and human interaction</h3>
-          <article class="card experiment-lead">
-            <div class="card-tick card-tick-ember" aria-hidden="true"></div>
-            <h4 class="card-title">DrawIt</h4>
-            <p class="card-line">From thoughts to form.</p>
-            <p class="card-desc">A canvas you and the model both edit. Coming soon as open source.</p>
-            <span class="badge">Coming soon as open source</span>
-            <figure class="figure figure-flush">
-              <img src="/assets/illustrations/drawit.svg" width="640" height="220" alt="Abstract shared canvas with two pointers, one for you and one for the model, over a sun-and-horizon sketch. Not a product screenshot.">
-            </figure>
-          </article>
+        <div class="section-head">
+          <p class="label"><span class="label-num">02</span> Experiments</p>
+          <h2 id="experiments-heading" class="display-d1">Experiments</h2>
+          <p class="intro">These are experiments, not launched products. DrawIt is the one about a person and a model editing the same board.</p>
         </div>
 
-        <div class="group" aria-labelledby="other-experiments-heading">
-          <h3 class="group-label" id="other-experiments-heading">Other experiments</h3>
-          <div class="grid grid-2">
-            <article class="card">
-              <div class="card-tick card-tick-slate" aria-hidden="true"></div>
-              <h4 class="card-title">FormIt</h4>
-              <p class="card-desc">Form builder for creating, managing, and collecting responses to surveys and forms. Multi-page forms; text, single-choice, and multiple-choice questions; draft, publish, and archive; public share links.</p>
-              <p class="card-meta">
-                <a class="inline-link" href="https://github.com/chamuka-labs/chamuka-formit">github.com/chamuka-labs/chamuka-formit</a>
-                ·
-                <a class="inline-link" href="https://chamuka-formit.vercel.app">Live demo</a>
-              </p>
-              <figure class="figure figure-flush">
-                <img src="/assets/illustrations/formit.svg" width="520" height="160" alt="Diagram of a multi-page form moving from questions to a public share link, with draft, publish, and archive states.">
-              </figure>
-            </article>
-            <article class="card">
-              <div class="card-tick card-tick-forest" aria-hidden="true"></div>
-              <h4 class="card-title">Waypoint</h4>
-              <p class="card-desc">Desktop workspace for evidence-led career research. Direct-fit, adjacent, and stretch opportunities with source evidence and next steps. Data stays on the machine.</p>
-              <p class="card-meta">
-                <a class="inline-link" href="https://github.com/chamuka-labs/chamuka-waypoint">github.com/chamuka-labs/chamuka-waypoint</a>
-                ·
-                <a class="inline-link" href="https://chamuka-labs.github.io/chamuka-waypoint/">Site</a>
-              </p>
-              <figure class="figure figure-flush">
-                <img src="/assets/illustrations/waypoint.svg" width="520" height="160" alt="Diagram of Waypoint: a local profile, sourced research, then direct, adjacent, and stretch roles with evidence kept.">
-              </figure>
-            </article>
+        <div class="ledger ledger-stack" aria-labelledby="drawit-heading">
+          <div class="ledger-copy">
+            <div class="ls-a">
+            <p class="label label-sub"><span class="label-num">02.1</span> Agent and human interaction</p>
+            <h3 id="drawit-heading" class="display-d2">DrawIt</h3>
+            <p class="tagline">From thoughts to form.</p>
+            </div>
+            <div class="ls-b">
+            <p>A canvas you and the model both edit. Coming soon as open source.</p>
+            <p><span class="badge">Coming soon as open source</span></p>
+            <ul class="facets" aria-label="DrawIt at a glance">
+              <li>Describe it in chat</li>
+              <li>The agent builds it</li>
+              <li>Edit it by hand</li>
+              <li>Local or cloud agent</li>
+            </ul>
+            </div>
           </div>
+          <figure class="shot">
+            <picture class="only-dark">
+              <source type="image/avif" srcset="/assets/drawit/drawit-dark-1200.avif 1200w, /assets/drawit/drawit-dark.avif 2400w" sizes="(max-width: 900px) calc(100vw - 40px), 680px">
+              <source type="image/webp" srcset="/assets/drawit/drawit-dark-1200.webp 1200w, /assets/drawit/drawit-dark.webp 2400w" sizes="(max-width: 900px) calc(100vw - 40px), 680px">
+              <img src="/assets/drawit/drawit-dark.png" width="2400" height="1453" loading="lazy" decoding="async" alt="The DrawIt editor in dark mode: a grid canvas with a getting-started card, a top toolbar, a bottom tool bar with the AI button, and a side panel where you describe a diagram for the agent to build.">
+            </picture>
+            <picture class="only-light">
+              <source type="image/avif" srcset="/assets/drawit/drawit-light-1200.avif 1200w, /assets/drawit/drawit-light.avif 2400w" sizes="(max-width: 900px) calc(100vw - 40px), 680px">
+              <source type="image/webp" srcset="/assets/drawit/drawit-light-1200.webp 1200w, /assets/drawit/drawit-light.webp 2400w" sizes="(max-width: 900px) calc(100vw - 40px), 680px">
+              <img src="/assets/drawit/drawit-light.png" width="2400" height="1453" loading="lazy" decoding="async" alt="The DrawIt editor in light mode: a grid canvas with a getting-started card, a top toolbar, a bottom tool bar with the AI button, and a side panel where you describe a diagram for the agent to build.">
+            </picture>
+            <figcaption>Screenshot of the DrawIt editor, empty canvas with the agent side panel open.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="group-label"><span class="label-num">02.2</span> Other experiments</h3>
+        <div class="cards cards-2">
+          <article class="card">
+            <div class="card-top">
+              <span class="dot dot-slate" aria-hidden="true"></span>
+              <h4 class="display-d4">FormIt</h4>
+            </div>
+            <p>Form builder for creating, managing, and collecting responses to surveys and forms. Multi-page forms; text, single-choice, and multiple-choice questions; draft, publish, and archive; public share links.</p>
+            <div class="card-art"><img class="only-dark" src="/assets/v2/formit.svg" width="520" height="160" alt="Diagram of a multi-page form moving from questions to a public share link, with draft, publish, and archive states." loading="lazy"><img class="only-light" src="/assets/v2/light/formit.svg" width="520" height="160" alt="Diagram of a multi-page form moving from questions to a public share link, with draft, publish, and archive states." loading="lazy"></div>
+            <p class="meta">
+              <a href="https://github.com/chamuka-labs/chamuka-formit">github.com/chamuka-labs/chamuka-formit</a>
+              <a href="https://chamuka-formit.vercel.app">Live demo</a>
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="dot dot-forest" aria-hidden="true"></span>
+              <h4 class="display-d4">Waypoint</h4>
+            </div>
+            <p>Desktop workspace for evidence-led career research. Direct-fit, adjacent, and stretch opportunities with source evidence and next steps. Data stays on the machine.</p>
+            <div class="card-art"><img class="only-dark" src="/assets/v2/waypoint.svg" width="520" height="160" alt="Diagram of Waypoint: a local profile, sourced research, then direct, adjacent, and stretch roles with evidence kept." loading="lazy"><img class="only-light" src="/assets/v2/light/waypoint.svg" width="520" height="160" alt="Diagram of Waypoint: a local profile, sourced research, then direct, adjacent, and stretch roles with evidence kept." loading="lazy"></div>
+            <p class="meta">
+              <a href="https://github.com/chamuka-labs/chamuka-waypoint">github.com/chamuka-labs/chamuka-waypoint</a>
+              <a href="https://chamuka-labs.github.io/chamuka-waypoint/">Site</a>
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="band band-mist" id="tools" aria-labelledby="tools-heading">
+    <section class="section" id="tools" aria-labelledby="tools-heading">
       <div class="container">
-        <h2 id="tools-heading">Tools for agents</h2>
-        <p class="section-intro">Open source under Apache-2.0. Diagrams below follow the public READMEs — host and guest, then the credential broker — not invented UI.</p>
+        <div class="section-head">
+          <p class="label"><span class="label-num">03</span> Tools for agents</p>
+          <h2 id="tools-heading" class="display-d1">Tools for agents</h2>
+          <p class="intro">Open source under Apache-2.0. Diagrams below follow the public READMEs — host and guest, then the credential broker — not invented UI.</p>
+        </div>
 
-        <div class="tool-feature">
-          <div class="tool-copy">
-            <div class="card-tick card-tick-mineral" aria-hidden="true"></div>
-            <h3>Vmette</h3>
+        <div class="ledger" aria-labelledby="vmette-heading">
+          <div class="ledger-copy">
+            <p class="label label-sub"><span class="label-num">03.1</span> Isolation</p>
+            <h3 id="vmette-heading" class="display-d2">Vmette</h3>
             <p>Hardware-isolated microVM sandbox for running local AI agents on macOS. Untrusted work runs in a Linux VM with its own kernel, via Apple’s Virtualization.framework, not a container that shares yours. Network is off until you pass <code>--net</code>. Also an MCP server.</p>
-            <p><a class="inline-link" href="https://github.com/chamuka-labs/chamuka-vmette">github.com/chamuka-labs/chamuka-vmette</a><br>
-            <a class="inline-link" href="https://chamuka-labs.github.io/chamuka-vmette/">Docs</a></p>
+            <ul class="facets" aria-label="Vmette at a glance">
+              <li>Own kernel</li>
+              <li>Named directories only</li>
+              <li>Network off by default</li>
+              <li>MCP server</li>
+            </ul>
+            <p class="meta">
+              <a href="https://github.com/chamuka-labs/chamuka-vmette">github.com/chamuka-labs/chamuka-vmette</a>
+              <a href="https://chamuka-labs.github.io/chamuka-vmette/">Docs</a>
+            </p>
           </div>
-          <figure class="figure">
-            <img src="/assets/illustrations/vmette-architecture.svg" width="840" height="420" alt="Vmette architecture: an agent host talks over MCP to a macOS host, where untrusted work runs inside a hardware-isolated Linux microVM. Only named directories are shared; network is default deny.">
+          <figure class="panel" tabindex="0" role="group" aria-label="Diagram: Host, microVM, agent isolation. The guest has its own kernel.">
+            <img class="only-dark" src="/assets/v2/vmette-architecture.svg" width="840" height="448" alt="Vmette architecture: an agent host talks over MCP to a macOS host, where untrusted work runs inside a hardware-isolated Linux microVM. Only named directories are shared; network is default deny." loading="lazy"><img class="only-light" src="/assets/v2/light/vmette-architecture.svg" width="840" height="448" alt="Vmette architecture: an agent host talks over MCP to a macOS host, where untrusted work runs inside a hardware-isolated Linux microVM. Only named directories are shared; network is default deny." loading="lazy">
             <figcaption>Host, microVM, agent isolation. The guest has its own kernel.</figcaption>
           </figure>
         </div>
 
-        <div class="tool-feature">
-          <div class="tool-copy">
-            <div class="card-tick card-tick-slate" aria-hidden="true"></div>
-            <h3>Conduit and CredVault</h3>
+        <div class="ledger" aria-labelledby="conduit-heading">
+          <div class="ledger-copy">
+            <p class="label label-sub"><span class="label-num">03.2</span> Actions and credentials</p>
+            <h3 id="conduit-heading" class="display-d2">Conduit and CredVault</h3>
             <p>Conduit is a declarative action layer for AI agents over REST and MCP. A new integration is a set of manifests, not a code change. It does not store credentials.</p>
             <p>CredVault is the vault: per-end-user OAuth tokens and API keys, encrypted at rest, kept valid across expiry and rotation. Conduit asks it for a token, then calls the API.</p>
-            <p>
-              <a class="inline-link" href="https://github.com/chamuka-labs/chamuka-conduit">github.com/chamuka-labs/chamuka-conduit</a><br>
-              <a class="inline-link" href="https://github.com/chamuka-labs/chamuka-credvault">github.com/chamuka-labs/chamuka-credvault</a>
+            <p class="meta">
+              <a href="https://github.com/chamuka-labs/chamuka-conduit">github.com/chamuka-labs/chamuka-conduit</a>
+              <a href="https://github.com/chamuka-labs/chamuka-credvault">github.com/chamuka-labs/chamuka-credvault</a>
             </p>
           </div>
-          <figure class="figure">
-            <img src="/assets/illustrations/conduit-credvault.svg" width="840" height="300" alt="Flow from an agent to Conduit, which fetches a valid token from CredVault, then executes the declared action against provider APIs over REST or MCP.">
+          <figure class="panel" tabindex="0" role="group" aria-label="Diagram: Agent → Conduit → CredVault, then out to APIs.">
+            <img class="only-dark" src="/assets/v2/conduit-credvault.svg" width="840" height="288" alt="Flow from an agent to Conduit, which fetches a valid token from CredVault, then executes the declared action against provider APIs over REST or MCP." loading="lazy"><img class="only-light" src="/assets/v2/light/conduit-credvault.svg" width="840" height="288" alt="Flow from an agent to Conduit, which fetches a valid token from CredVault, then executes the declared action against provider APIs over REST or MCP." loading="lazy">
             <figcaption>Agent → Conduit → CredVault, then out to APIs.</figcaption>
           </figure>
         </div>
 
-        <div class="grid grid-2">
-          <a class="card" href="https://github.com/chamuka-labs/chamuka-agent-run">
-            <div class="card-tick" aria-hidden="true"></div>
-            <h3 class="card-title">Agent Run</h3>
-            <p class="card-desc">Unattended runner for coding agents with rate-limit retry and verify-fix loops. The binary is still <code>claude-run</code>: retry, verify, review, and a YAML pipeline.</p>
-            <figure class="figure figure-flush">
-              <img src="/assets/illustrations/agent-run.svg" width="520" height="160" alt="Four Agent Run steps in a row: retry, verify, review, pipeline.">
-            </figure>
+        <h3 class="group-label"><span class="label-num">03.3</span> Runners, skills, compute</h3>
+        <div class="cards cards-rows">
+          <a class="card card-link" href="https://github.com/chamuka-labs/chamuka-agent-run">
+            <div class="card-top">
+              <span class="dot dot-ember" aria-hidden="true"></span>
+              <h4 class="display-d4">Agent Run</h4>
+              <span class="go" aria-hidden="true">↗</span>
+            </div>
+            <p>Unattended runner for coding agents with rate-limit retry and verify-fix loops. The binary is still <code>claude-run</code>: retry, verify, review, and a YAML pipeline.</p>
+            <div class="card-art"><img class="only-dark" src="/assets/v2/agent-run.svg" width="520" height="160" alt="Four Agent Run steps in a row: retry, verify, review, pipeline." loading="lazy"><img class="only-light" src="/assets/v2/light/agent-run.svg" width="520" height="160" alt="Four Agent Run steps in a row: retry, verify, review, pipeline." loading="lazy"></div>
           </a>
-          <a class="card" href="https://github.com/chamuka-labs/chamuka-skills">
-            <div class="card-tick card-tick-coral" aria-hidden="true"></div>
-            <h3 class="card-title">Skills</h3>
-            <p class="card-desc">Reusable skills and reference guides for coding agents. A Claude Code plugin of <code>SKILL.md</code> files that conform to the Agent Skills specification.</p>
-            <figure class="figure figure-flush">
-              <img src="/assets/illustrations/skills.svg" width="520" height="160" alt="Three skill cards: SKILL.md files with frontmatter and instructions, collected as the chamuka-skills plugin.">
-            </figure>
+          <a class="card card-link" href="https://github.com/chamuka-labs/chamuka-skills">
+            <div class="card-top">
+              <span class="dot dot-coral" aria-hidden="true"></span>
+              <h4 class="display-d4">Skills</h4>
+              <span class="go" aria-hidden="true">↗</span>
+            </div>
+            <p>Reusable skills and reference guides for coding agents. A Claude Code plugin of <code>SKILL.md</code> files that conform to the Agent Skills specification.</p>
+            <div class="card-art"><img class="only-dark" src="/assets/v2/skills.svg" width="520" height="160" alt="Three skill cards: SKILL.md files with frontmatter and instructions, collected as the chamuka-skills plugin." loading="lazy"><img class="only-light" src="/assets/v2/light/skills.svg" width="520" height="160" alt="Three skill cards: SKILL.md files with frontmatter and instructions, collected as the chamuka-skills plugin." loading="lazy"></div>
           </a>
-          <a class="card" href="https://github.com/chamuka-labs/chamuka-plane">
-            <div class="card-tick card-tick-mineral" aria-hidden="true"></div>
-            <h3 class="card-title">Plane</h3>
-            <p class="card-desc">Ephemeral compute platform built on Plane and OCI containers, with tiered isolation. Hard fork of jamsocket/plane, plus an in-sandbox HTTP daemon, egress proxy, and operator tooling.</p>
-            <figure class="figure figure-flush">
-              <img src="/assets/illustrations/plane.svg" width="520" height="180" alt="Plane layout: controller, drone, and proxy, with OCI images, an in-sandbox daemon, egress, and tiered isolation.">
-            </figure>
+          <a class="card card-link" href="https://github.com/chamuka-labs/chamuka-plane">
+            <div class="card-top">
+              <span class="dot dot-mineral" aria-hidden="true"></span>
+              <h4 class="display-d4">Plane</h4>
+              <span class="go" aria-hidden="true">↗</span>
+            </div>
+            <p>Ephemeral compute platform built on Plane and OCI containers, with tiered isolation. Hard fork of jamsocket/plane, plus an in-sandbox HTTP daemon, egress proxy, and operator tooling.</p>
+            <div class="card-art"><img class="only-dark" src="/assets/v2/plane.svg" width="520" height="216" alt="Plane layout: controller, drone, and proxy, with OCI images, an in-sandbox daemon, egress, and tiered isolation." loading="lazy"><img class="only-light" src="/assets/v2/light/plane.svg" width="520" height="216" alt="Plane layout: controller, drone, and proxy, with OCI images, an in-sandbox daemon, egress, and tiered isolation." loading="lazy"></div>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="band" id="open-source" aria-labelledby="open-heading">
+    <section class="section" id="open-source" aria-labelledby="open-heading">
       <div class="container">
-        <h2 id="open-heading">Open source and principles</h2>
-        <p class="section-intro">Everything listed here is Apache-2.0, except DrawIt, which is not public yet. Daybreak is brand infrastructure, not a product.</p>
-        <dl class="principles">
-          <div class="principle">
-            <dt>Apache-2.0</dt>
+        <div class="section-head">
+          <p class="label"><span class="label-num">04</span> Open source</p>
+          <h2 id="open-heading" class="display-d1">Open source and principles</h2>
+          <p class="intro">Everything listed here is Apache-2.0, except DrawIt, which is not public yet. Daybreak is brand infrastructure, not a product.</p>
+        </div>
+        <dl class="cells cells-2 principles">
+          <div class="cell">
+            <dt class="display-d3">Apache-2.0</dt>
             <dd>Public repositories ship under the Apache License 2.0. Forks of Daybreak must rebrand; the names and marks are not a licence to look like Chamuka Labs.</dd>
           </div>
-          <div class="principle">
-            <dt>Plain first</dt>
+          <div class="cell">
+            <dt class="display-d3">Plain first</dt>
             <dd>Say what the thing is in one sentence. Experiments stay labelled experiments. We do not invent customers, logos, testimonials, or metrics.</dd>
           </div>
-          <div class="principle">
-            <dt>Applied, not published</dt>
+          <div class="cell">
+            <dt class="display-d3">Applied, not published</dt>
             <dd>Research means engineering that runs. We do not claim papers, benchmarks, or evaluation results.</dd>
           </div>
-          <div class="principle">
-            <dt>Daybreak</dt>
-            <dd>Tokens, React components, and brand assets. Sora for headings, IBM Plex Sans for body, IBM Plex Mono for code. Ember, gold, slate, cream, ink.</dd>
+          <div class="cell">
+            <dt class="display-d3">Daybreak</dt>
+            <dd>Tokens, React components, and brand assets. Archivo condensed for display, IBM Plex Sans for body, IBM Plex Mono for code and labels. Ember on a warm dark or paper ground.</dd>
           </div>
         </dl>
-        <div class="grid grid-2 open-follow">
-          <a class="card" href="https://github.com/chamuka-labs/chamuka-design">
-            <div class="card-tick" aria-hidden="true"></div>
-            <h3 class="card-title">Daybreak</h3>
-            <p class="card-desc">The Chamuka Labs design system: tokens, React components, brand assets.</p>
-            <figure class="figure figure-flush">
-              <img src="/assets/illustrations/daybreak-system.svg" width="520" height="140" alt="Daybreak colour tokens: ember, gold, slate, paper, ink, coral, forest, and mineral.">
-            </figure>
+        <div class="cards cards-2">
+          <a class="card card-link" href="https://github.com/chamuka-labs/chamuka-design">
+            <div class="card-top">
+              <span class="dot dot-ember" aria-hidden="true"></span>
+              <h3 class="display-d4">Daybreak</h3>
+              <span class="go" aria-hidden="true">↗</span>
+            </div>
+            <p>The Chamuka Labs design system: tokens, React components, brand assets.</p>
+            <ul class="swatches" aria-label="Daybreak colours">
+              <li style="--c:#12100E"><span>Ground</span></li>
+              <li style="--c:#F2EAD9"><span>Cream</span></li>
+              <li style="--c:#E24E1B"><span>Ember</span></li>
+              <li style="--c:#A39A89"><span>Stone</span></li>
+            </ul>
           </a>
           <article class="card">
-            <div class="card-tick" aria-hidden="true"></div>
-            <h3 class="card-title">Org and licence</h3>
-            <p class="card-desc">GitHub owner is chamuka-labs. The public name is Chamuka Labs. Report security issues and conduct concerns to security@chamuka.ai.</p>
-            <p class="card-meta">
-              <a class="inline-link" href="https://github.com/chamuka-labs">github.com/chamuka-labs</a>
-              ·
-              <a class="inline-link" href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>
+            <div class="card-top">
+              <span class="dot dot-stone" aria-hidden="true"></span>
+              <h3 class="display-d4">Org and licence</h3>
+            </div>
+            <p>GitHub owner is chamuka-labs. The public name is Chamuka Labs. Report security issues and conduct concerns to <a href="mailto:security@chamuka.ai">security@chamuka.ai</a>.</p>
+            <p class="meta">
+              <a href="https://github.com/chamuka-labs">github.com/chamuka-labs</a>
+              <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="band band-ink" id="hire" aria-labelledby="hire-heading">
-      <div class="container hire-panel">
-        <p class="hero-kicker">Work with us</p>
-        <h2 id="hire-heading">Hire us: we build AI-native products and agent tooling for teams</h2>
-        <p class="section-intro">Same posture as the lab. We will ship the product, put the method into a running system, or build the isolation and credential layer your agents actually need. Small, founder-led, specific about the boundary.</p>
-        <div class="hero-actions">
-          <a class="button button-on-ink" href="mailto:dev@chamuka.ai?subject=Work%20with%20Chamuka%20Labs">Email Chamuka Labs</a>
-          <a class="button button-outline-on-ink" href="https://github.com/chamuka-labs">See the work</a>
+    <section class="section hire" id="hire" aria-labelledby="hire-heading">
+      <div class="container hire-inner">
+        <p class="label"><span class="label-num">05</span> Work with us</p>
+        <h2 id="hire-heading" class="display-d1">Hire us<span class="sub">We build AI-native products and agent tooling for teams</span></h2>
+        <p class="intro">Same posture as the lab. We will ship the product, put the method into a running system, or build the isolation and credential layer your agents actually need. Small, founder-led, specific about the boundary.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:dev@chamuka.ai?subject=Work%20with%20Chamuka%20Labs">Email Chamuka Labs <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/chamuka-labs">See the work <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
   </main>
-  <footer class="container site-footer">
-    <p>Public work is licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>.</p>
-    <p>General and work: <a href="mailto:dev@chamuka.ai">dev@chamuka.ai</a>. Security and conduct: <a href="mailto:security@chamuka.ai">security@chamuka.ai</a>.</p>
-    <p class="footer-links">
-      <a href="https://chamuka.ai">chamuka.ai</a>
-      <a href="https://github.com/chamuka-labs">GitHub</a>
-      <a href="/llms.txt">llms.txt</a>
-    </p>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img class="only-dark" src="/assets/v2/mark-dark.svg" alt="" width="48" height="48"><img class="only-light" src="/assets/v2/light/mark-light.svg" alt="" width="48" height="48" loading="lazy">
+        <p>Chamuka Labs. Public work is licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>.</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <ul>
+          <li>General and work: <a href="mailto:dev@chamuka.ai">dev@chamuka.ai</a></li>
+          <li>Security and conduct: <a href="mailto:security@chamuka.ai">security@chamuka.ai</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Elsewhere</h2>
+        <ul>
+          <li><a href="https://chamuka.ai">chamuka.ai</a></li>
+          <li><a href="https://github.com/chamuka-labs">GitHub</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Chamuka Labs</span><span>Chamuka Labs</span><span>Chamuka Labs</span><span>Chamuka Labs</span>
+      </div>
+    </div>
   </footer>
+  <script>
+    /* Daybreak theme toggle: system -> light -> dark. Stored in localStorage as db-theme. */
+    (function () {
+      var btn = document.querySelector('.theme-toggle');
+      if (!btn) return;
+      var root = document.documentElement;
+      var order = ['system', 'light', 'dark'];
+      var names = { system: 'System', light: 'Light', dark: 'Dark' };
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      var mq = window.matchMedia('(prefers-color-scheme: light)');
+      function current() {
+        var t = null;
+        try { t = localStorage.getItem('db-theme'); } catch (e) {}
+        return t === 'light' || t === 'dark' ? t : 'system';
+      }
+      function apply(mode) {
+        if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+        var light = mode === 'light' || (mode === 'system' && mq.matches);
+        metas.forEach(function (m) {
+          if (mode === 'system') m.setAttribute('content', m.media.indexOf('light') > -1 ? '#F2EAD9' : '#12100E');
+          else m.setAttribute('content', light ? '#F2EAD9' : '#12100E');
+        });
+        btn.setAttribute('data-mode', mode);
+        btn.querySelector('.theme-toggle-text').textContent = names[mode];
+      }
+      btn.addEventListener('click', function () {
+        var next = order[(order.indexOf(current()) + 1) % order.length];
+        try { if (next === 'system') localStorage.removeItem('db-theme'); else localStorage.setItem('db-theme', next); } catch (e) {}
+        apply(next);
+      });
+      apply(current());
+      btn.hidden = false;
+    })();
+  </script>
 </body>
 </html>
