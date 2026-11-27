@@ -2,9 +2,10 @@
 
 > Chamuka Labs is an applied AI lab: we ship AI-native products, put research into practice, and build tools for AI agents.
 
+Software for people. Infrastructure for agents. We build AI-native products and the systems that let agents do useful work, safely and reliably.
+
 Website: https://chamuka-labs.github.io/
 Organization: https://github.com/chamuka-labs
-Lab site: https://chamuka.ai
 License: Apache-2.0
 Work and general: dev@chamuka.ai
 Security and conduct: security@chamuka.ai
@@ -13,13 +14,22 @@ DrawIt is an experiment under agent and human interaction. A canvas you and the 
 
 Brand system: Daybreak, at https://github.com/chamuka-labs/chamuka-design
 
-Hire us: we build AI-native products and agent tooling for teams. Email dev@chamuka.ai.
+Work with us: we work with teams building AI-native products, bringing agents into existing workflows, and engineering agent execution and integration. Email dev@chamuka.ai.
 
 ## What we do
 
 - Products: AI-native products. The model works inside the thing you are making, not in a chat panel on the side.
 - Applied research: engineering that puts methods into running systems. No papers, benchmarks, or evaluation claims.
 - Tools for agents: sandboxes, credentials, skills and runners. Risky code runs in a VM, secrets stay in a vault, and API calls go through declared actions.
+
+## Agent infrastructure
+
+- [Vmette](https://github.com/chamuka-labs/chamuka-vmette): Hardware-isolated microVM sandbox for running local AI agents on macOS. Docs: https://chamuka-labs.github.io/chamuka-vmette/
+- [Conduit](https://github.com/chamuka-labs/chamuka-conduit): Declarative action layer for AI agents over REST and MCP.
+- [CredVault](https://github.com/chamuka-labs/chamuka-credvault): Multi-tenant credential vault for AI agent integrations.
+- [Agent Run](https://github.com/chamuka-labs/chamuka-agent-run): Unattended runner for coding agents with rate-limit retry and verify-fix loops. Binary: `claude-run`.
+- [Skills](https://github.com/chamuka-labs/chamuka-skills): Reusable skills and reference guides for coding agents.
+- [Plane](https://github.com/chamuka-labs/chamuka-plane): Ephemeral compute platform built on Plane and OCI containers, with tiered isolation.
 
 ## Experiments
 
@@ -31,15 +41,6 @@ Hire us: we build AI-native products and agent tooling for teams. Email dev@cham
 
 - [FormIt](https://github.com/chamuka-labs/chamuka-formit): Form builder for creating, managing, and collecting responses to surveys and forms. Demo: https://chamuka-formit.vercel.app
 - [Waypoint](https://github.com/chamuka-labs/chamuka-waypoint): Desktop workspace for evidence-led career research. Site: https://chamuka-labs.github.io/chamuka-waypoint/
-
-## Tools for agents
-
-- [Vmette](https://github.com/chamuka-labs/chamuka-vmette): Hardware-isolated microVM sandbox for running local AI agents on macOS. Docs: https://chamuka-labs.github.io/chamuka-vmette/
-- [Conduit](https://github.com/chamuka-labs/chamuka-conduit): Declarative action layer for AI agents over REST and MCP.
-- [CredVault](https://github.com/chamuka-labs/chamuka-credvault): Multi-tenant credential vault for AI agent integrations.
-- [Agent Run](https://github.com/chamuka-labs/chamuka-agent-run): Unattended runner for coding agents with rate-limit retry and verify-fix loops. Binary: `claude-run`.
-- [Skills](https://github.com/chamuka-labs/chamuka-skills): Reusable skills and reference guides for coding agents.
-- [Plane](https://github.com/chamuka-labs/chamuka-plane): Ephemeral compute platform built on Plane and OCI containers, with tiered isolation.
 
 ## Optional
 
