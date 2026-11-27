@@ -445,3 +445,10 @@ a.pv-open:focus-visible { outline: 2px solid var(--db-focus); outline-offset: 4p
 @media (max-width: 760px) { .carousel { --peek: 14px; --gap: 10px; } .slide, .slide.project { padding: 24px 20px; }}
 code { white-space: nowrap; }
 .slide { scroll-margin-top: 96px; }
+
+/* Section rhythm: one gap between sections (64px mobile to 112px desktop), tight header-to-content */
+:root { --section-gap: clamp(64px, 4.571vw + 46.17px, 112px); --head-gap: clamp(32px, 3vw, 48px); }
+.section { padding-block: var(--section-gap) 0; }
+.section:last-of-type { padding-bottom: var(--section-gap); }
+.section-head, .group-head .section-head { margin-bottom: var(--head-gap); }
+.hire { margin-top: 0; border-top: 0; }
