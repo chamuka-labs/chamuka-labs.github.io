@@ -41,10 +41,6 @@ Hire us: we build AI-native products and agent tooling for teams. Email dev@cham
 - [Skills](https://github.com/chamuka-labs/chamuka-skills): Reusable skills and reference guides for coding agents.
 - [Plane](https://github.com/chamuka-labs/chamuka-plane): Ephemeral compute platform built on Plane and OCI containers, with tiered isolation.
 
-## Design system
-
-- [Daybreak](https://github.com/chamuka-labs/chamuka-design): tokens, React components, and brand assets.
-
 ## Optional
 
 - [Full descriptions](https://chamuka-labs.github.io/llms-full.txt)
