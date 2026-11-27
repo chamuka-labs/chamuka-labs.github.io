@@ -60,7 +60,7 @@ code {
 .skip-link:focus { top: var(--db-space-4); }
 
 /* ---------- Type roles ---------- */
-.display-mega, .display-d1, .display-d2, .display-d3, .display-d4 {
+.display-d1, .display-d2, .display-d3, .display-d4 {
   font-family: var(--db-font-display);
   font-stretch: var(--db-display-stretch);
   font-weight: var(--db-display-weight);
@@ -70,7 +70,6 @@ code {
   color: var(--db-fg);
   text-wrap: balance;
 }
-.display-mega { font-size: var(--db-text-mega); }
 .display-d1 { font-size: var(--db-text-d1); }
 .display-d2 { font-size: var(--db-text-d2); }
 .display-d3 { font-size: var(--db-text-d3); line-height: 0.95; }
@@ -295,7 +294,7 @@ code {
 .hire { border-top: 1px solid var(--db-border); margin-top: var(--db-section); }
 .hire-inner { display: grid; justify-items: center; text-align: center; gap: var(--db-space-6); }
 .hire-inner .label { justify-content: center; }
-.hire h2 { font-size: var(--db-text-mega); max-width: none; }
+.hire h2 { font-size: var(--db-text-d1); max-width: none; }
 .hire h2 .sub {
   display: block; margin: var(--db-space-5) auto 0; max-width: 22ch;
   font-size: var(--db-text-d3); line-height: 0.95; color: var(--db-fg-large);
@@ -304,7 +303,7 @@ code {
 .hire .actions { justify-content: center; }
 
 /* ---------- Footer ---------- */
-.site-footer { border-top: 1px solid var(--db-accent); padding-top: var(--db-space-9); }
+.site-footer { border-top: 1px solid var(--db-accent); padding-block: var(--db-space-8); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1.4fr 1fr; gap: var(--db-space-7); color: var(--db-fg-2); font-size: var(--db-text-small); }
 .footer-brand { display: grid; gap: var(--db-space-5); align-content: start; max-width: 36ch; }
 .footer-h {
@@ -313,9 +312,6 @@ code {
 }
 .footer-grid ul { display: grid; gap: var(--db-space-3); }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
-
-.footer-mark { padding-block: var(--db-space-8) var(--db-space-7); }
-.footer-wordmark { display: block; width: 100%; height: auto; color: var(--db-accent); }
 
 /* ---------- 404 ---------- */
 .notfound { padding-block: clamp(96px, 14vw, 200px); display: grid; gap: var(--db-space-6); justify-items: start; }
