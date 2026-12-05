@@ -42,6 +42,12 @@
   --db-on-accent: #141A24;
 }
 
+/* One centered content sheet. 42rem is about 66ch of Newsreader at 1.125rem. */
+html {
+  --content: 42rem;
+  --page-inset: 2.3rem;
+}
+
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -130,8 +136,8 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
 .ink-mark.r4 { -webkit-mask-image: url(/assets/ink/sketches/rule-4.svg); mask-image: url(/assets/ink/sketches/rule-4.svg); }
 
 .page {
-  width: min(100% - 2.3rem, 64rem);
-  margin: 0 auto;
+  width: min(100% - var(--page-inset), var(--content));
+  margin-inline: auto;
   padding-block: 2rem 5rem;
 }
 
@@ -183,7 +189,7 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
   .top nav { grid-column: 1 / -1; grid-row: 2; }
 }
 
-.lede { max-width: 38rem; position: relative; }
+.lede { position: relative; }
 .lede h1,
 .entry h2,
 .alongside h2,
@@ -216,7 +222,6 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
 
 .rule-wrap {
   margin: 0.4rem 0 1.4rem;
-  max-width: 42rem;
 }
 .rule-wrap .rule {
   width: 100%;
@@ -249,20 +254,7 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
 .note {
   font-size: 1.25rem;
   color: var(--ink-2);
-  margin: 0.15rem 0 0.7rem;
-  max-width: 22rem;
-}
-@media (min-width: 1200px) {
-  .note.margin {
-    position: absolute;
-    left: 42rem;
-    top: 3.4rem;
-    width: 13.5rem;
-    margin: 0;
-    transform: rotate(-2deg);
-  }
-  .entry#drawit .note.margin { transform: rotate(1.8deg); top: 3.2rem; }
-  .entry#formit .note.margin { transform: rotate(-3deg); }
+  margin: 0.1rem 0 0.75rem;
 }
 
 .line-of {
@@ -292,13 +284,11 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
   z-index: -1;
 }
 
-.entry .body { max-width: 38rem; }
 .entry .body p + p { margin-top: 0.8rem; }
 
 .print {
   margin: 1.4rem 0 0.55rem;
-  max-width: 40rem;
-  /* Side padding absorbs the ±0.8deg tilt so corners stay in the viewport. */
+  /* Side padding absorbs the ±0.8deg tilt so corners stay in the content box. */
   padding: 0.55rem 0.7rem;
 }
 /* Alternating tilt: DrawIt and Waypoint −0.8deg, Play +0.8deg. */
@@ -318,16 +308,14 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
   display: flex;
   align-items: flex-start;
   gap: 0.45rem;
-  max-width: 38rem;
 }
 .print .arrow { width: 4.6rem; height: 1.6rem; flex: none; margin-top: 0.15rem; }
 
 .alongside, .contact { margin-top: 2.4rem; }
 .alongside h2, .contact h2 { margin-bottom: 0.85rem; }
-.alongside > p, .contact > p { max-width: 38rem; }
 .alongside > p + p, .contact p + p { margin-top: 0.7rem; }
 
-.tools { margin-top: 1.3rem; display: grid; gap: 1.15rem; max-width: 38rem; }
+.tools { margin-top: 1.3rem; display: grid; gap: 1.15rem; }
 .tools h3 {
   font-size: 1.25rem;
   font-variation-settings: "SOFT" 36, "WONK" 1, "opsz" 36, "wght" 560;
@@ -335,7 +323,7 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
 }
 .tools p { color: var(--ink-2); font-size: 1.05rem; }
 
-.plain { margin-top: 2rem; max-width: 42rem; }
+.plain { margin-top: 2rem; }
 .plain li {
   display: grid;
   grid-template-columns: 8.5rem 1fr;
@@ -350,11 +338,9 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
 }
 .plain .name:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.contact { max-width: 36rem; }
-
 .site-footer {
-  width: min(100% - 2.3rem, 64rem);
-  margin: 0 auto;
+  width: min(100% - var(--page-inset), var(--content));
+  margin-inline: auto;
   padding: 0.5rem 0 3rem;
   font-size: 1.15rem;
   color: var(--ink-2);
@@ -381,7 +367,7 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
   body { font-size: 1.0625rem; }
   .lede h1 { font-size: 2.15rem; }
   .plain li { grid-template-columns: 1fr; gap: 0.15rem; }
-  .page, .site-footer { width: min(100% - 1.8rem, 64rem); }
+  html { --page-inset: 1.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
