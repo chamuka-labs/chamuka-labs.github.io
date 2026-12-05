@@ -22,10 +22,6 @@ The page is an ink notebook: blue-black ink on paper, with ember used only as a 
 - `robots.txt` and `sitemap.xml`
 - Open Graph and JSON-LD metadata on `index.html`
 
-## Placeholders
-
-Bracketed lines on the page, such as `[People: names and roles to come]` and `[How FormIt uses AI, if it does]`, are internal placeholders waiting for real content.
-
 ## License
 
 Code and page copy are licensed under Apache-2.0. See [LICENSE](LICENSE). The Daybreak names and marks are trademarks of Chamuka Labs; see [TRADEMARKS.md](https://github.com/chamuka-labs/chamuka-design/blob/main/TRADEMARKS.md) in the design system. Font files keep their SIL Open Font License, in `assets/fonts/`.

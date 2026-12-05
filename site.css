@@ -374,28 +374,6 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
 :root[data-theme="dark"] .only-dark { display: block !important; }
 :root[data-theme="dark"] .only-light { display: none !important; }
 
-.people { margin: 1rem 0 0; max-width: 16rem; }
-.people-note {
-  margin: 0;
-  max-width: 16rem;
-  transform: rotate(-1.6deg);
-  transform-origin: left center;
-}
-@media (min-width: 1200px) {
-  .people {
-    position: absolute;
-    left: 42rem;
-    top: 5.4rem;
-    width: 13.5rem;
-    margin: 0;
-  }
-  .people-note { transform: rotate(-2.2deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .people-note { transform: none; }
-}
-
-
 @media (max-width: 400px) {
   body { font-size: 1.0625rem; }
   .lede h1 { font-size: 2.15rem; }
