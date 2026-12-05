@@ -321,7 +321,6 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
   max-width: 38rem;
 }
 .print .arrow { width: 4.6rem; height: 1.6rem; flex: none; margin-top: 0.15rem; }
-.print-sm { max-width: 26rem; }
 
 .alongside, .contact { margin-top: 2.4rem; }
 .alongside h2, .contact h2 { margin-bottom: 0.85rem; }
@@ -386,5 +385,5 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .print.tilt, .print-sm.tilt-r, .note.margin { transform: none; }
+  .print.tilt, .print.tilt-r, .note.margin { transform: none; }
 }

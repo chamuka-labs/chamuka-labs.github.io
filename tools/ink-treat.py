@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Bake a single ink-on-paper treatment into site images.
+"""Bake a single neutral-grey ink treatment into site images.
 
 Every picture on the page uses this script, with the same parameters, so
 new images match the ones already on the site.
 
+Originals are kept outside the repo, at /workspace/site-assets-originals
+on the Design box. They are not deployed. The same files once lived in
+source/ and remain in git history (history was not rewritten).
+
 Usage:
   python3 tools/ink-treat.py --all
-  python3 tools/ink-treat.py source/captures/play-home.png -o assets/ink/captures/play-home.png
-  python3 tools/ink-treat.py source/og/og-image.png -o og-image.png --mode share
+  python3 tools/ink-treat.py /workspace/site-assets-originals/captures/play-home.png -o assets/ink/captures/play-home.png
+  python3 tools/ink-treat.py /workspace/site-assets-originals/og/og-image.png -o og-image.png --mode share
   python3 tools/ink-treat.py --check assets/ink/captures/play-home.png
 
 Requires Python 3 with Pillow and NumPy (the versions on the Design box
 are enough; no other packages).
 
-The treatment, Night handling, and frame rules are documented in
+The treatment, Night handling, frame and size rules are documented in
 tools/IMAGE-TREATMENT.md.
 """
 
@@ -27,9 +31,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-# Lab ink and paper (Day). All treated pixels lie on this line.
-INK = np.array([0x1B, 0x23, 0x33], dtype=np.float64)
-PAPER = np.array([0xF2, 0xEA, 0xD9], dtype=np.float64)
+# Strict neutral grey (R=G=B). No warm or blue cast.
+# Near-black #1A1A1A sits close to the page ink in weight; light grey
+# #EDEDED sits on the paper without matching the paper's warm hue.
+BLACK = np.array([0x1A, 0x1A, 0x1A], dtype=np.float64)
+WHITE = np.array([0xED, 0xED, 0xED], dtype=np.float64)
 
 # Brand accents left untouched in share-card mode only (logo dot, gold).
 EMBER = np.array([0xE2, 0x4E, 0x1B], dtype=np.float64)
@@ -48,14 +54,20 @@ GRAIN_SEED = 42
 GRAIN_TILE = 512
 PALETTE_STEPS = 160
 
-REPO = Path(__file__).resolve().parent.parent
+# Page captures are cropped or letterboxed to this 16:10 frame, never distorted.
+OUTPUT_SIZE = (1600, 1000)
+# Letterbox fill is the treatment white point (neutral, not warm paper).
+LETTERBOX = tuple(int(x) for x in WHITE)
 
+REPO = Path(__file__).resolve().parent.parent
+ORIGINALS = Path("/workspace/site-assets-originals")
+
+# mode, relative source path, dest, crop gravity (treat only)
 JOBS = (
-    # mode, source, dest
-    ("treat", REPO / "source/captures/drawit-in-use.png", REPO / "assets/ink/captures/drawit-in-use-ink.png"),
-    ("treat", REPO / "source/captures/play-home.png", REPO / "assets/ink/captures/play-home.png"),
-    ("treat", REPO / "source/captures/waypoint-preview.png", REPO / "assets/ink/captures/waypoint-preview.png"),
-    ("share", REPO / "source/og/og-image.png", REPO / "og-image.png"),
+    ("treat", "captures/drawit-in-use.png", REPO / "assets/ink/captures/drawit-in-use-ink.png", "center"),
+    ("treat", "captures/play-home.png", REPO / "assets/ink/captures/play-home.png", "center"),
+    ("treat", "captures/waypoint-preview.png", REPO / "assets/ink/captures/waypoint-preview.png", "top"),
+    ("share", "og/og-image.png", REPO / "og-image.png", None),
 )
 
 
@@ -121,8 +133,37 @@ def accent_mask(rgb: np.ndarray) -> np.ndarray:
     """Pixels already in ember or gold, for share-card preservation."""
     d_ember = np.linalg.norm(rgb - EMBER, axis=-1)
     d_gold = np.linalg.norm(rgb - GOLD, axis=-1)
-    # Tight to the two accent swatches so nearby warm type is not kept.
     return (d_ember < 48.0) | (d_gold < 48.0)
+
+
+def fit_frame(im: Image.Image, size: tuple[int, int], gravity: str = "center") -> Image.Image:
+    """Crop or letterbox to size, never distort. Prefer a cover crop."""
+    tw, th = size
+    target = tw / th
+    w, h = im.size
+    if w / h >= target:
+        new_w = int(round(h * target))
+        new_w = min(max(new_w, 1), w)
+        if gravity == "left":
+            left = 0
+        elif gravity == "right":
+            left = w - new_w
+        else:
+            left = (w - new_w) // 2
+        im = im.crop((left, 0, left + new_w, h))
+    else:
+        new_h = int(round(w / target))
+        new_h = min(max(new_h, 1), h)
+        if gravity == "top":
+            top = 0
+        elif gravity == "bottom":
+            top = h - new_h
+        else:
+            top = (h - new_h) // 2
+        im = im.crop((0, top, w, top + new_h))
+    if im.size != size:
+        im = im.resize(size, Image.Resampling.LANCZOS)
+    return im.convert("RGB")
 
 
 def apply_luma_treatment(t: np.ndarray, mode: str) -> np.ndarray:
@@ -135,21 +176,20 @@ def apply_luma_treatment(t: np.ndarray, mode: str) -> np.ndarray:
         e = sobel(t)
         e = np.clip((e - 0.08) / 0.45, 0, 1)
         t = t * (1 - e * EDGE_STRENGTH)
-    # Grain is applied in both modes, same tile and strength.
     t = np.clip(t + tile_grain(*t.shape) * GRAIN_AMPLITUDE, 0, 1)
     return t
 
 
-def map_duotone(t: np.ndarray) -> np.ndarray:
-    return INK * (1 - t[..., None]) + PAPER * t[..., None]
+def map_grey(t: np.ndarray) -> np.ndarray:
+    return BLACK * (1 - t[..., None]) + WHITE * t[..., None]
 
 
 def to_palette_png(rgb: np.ndarray, accents: np.ndarray | None) -> Image.Image:
-    """Quantise onto the ink–paper ramp (plus ember/gold if present)."""
+    """Quantise onto the neutral-grey ramp (plus ember/gold if present)."""
     steps = PALETTE_STEPS
     palette = []
     for i in range(steps):
-        c = INK * (1 - i / (steps - 1)) + PAPER * (i / (steps - 1))
+        c = BLACK * (1 - i / (steps - 1)) + WHITE * (i / (steps - 1))
         palette.extend(int(round(x)) for x in c)
     extra = []
     if accents is not None and accents.any():
@@ -163,52 +203,58 @@ def to_palette_png(rgb: np.ndarray, accents: np.ndarray | None) -> Image.Image:
 
     rgb_u8 = np.clip(np.round(rgb), 0, 255).astype(np.uint8)
     img = Image.fromarray(rgb_u8, "RGB")
-    # No dither: pixels are already on the ramp.
     q = img.quantize(palette=pal_img, dither=Image.Dither.NONE)
     return q
 
 
-def treat_image(src: Path, dest: Path, mode: str) -> None:
+def treat_image(src: Path, dest: Path, mode: str, gravity: str | None = "center") -> None:
     if mode not in ("treat", "share"):
         raise ValueError(f"unknown mode {mode!r}")
     im = Image.open(src).convert("RGB")
+    if mode == "treat":
+        im = fit_frame(im, OUTPUT_SIZE, gravity or "center")
     rgb = np.array(im, dtype=np.float64)
-    t = luma(rgb) / 255.0
-    t = apply_luma_treatment(t, mode)
-    out = map_duotone(t)
-    accents = None
+    dest.parent.mkdir(parents=True, exist_ok=True)
     if mode == "share":
+        # Neutral grain only: type stays crisp on the original paper,
+        # logo accents are restored unshifted. No posterise, remapping or crop.
+        g = tile_grain(rgb.shape[0], rgb.shape[1]) * GRAIN_AMPLITUDE * 255.0
+        out = np.clip(rgb + g[..., None], 0, 255)
         mask = accent_mask(rgb)
         if mask.any():
             out[mask] = rgb[mask]
-            accents = mask
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    q = to_palette_png(out, accents)
-    q.save(dest, optimize=True)
-    print(f"wrote {dest.relative_to(REPO)} ({mode}, {im.size[0]}×{im.size[1]})")
+        img = Image.fromarray(np.round(out).astype(np.uint8), "RGB")
+        img.save(dest, optimize=True)
+    else:
+        t = apply_luma_treatment(luma(rgb) / 255.0, mode)
+        out = map_grey(t)
+        q = to_palette_png(out, None)
+        q.save(dest, optimize=True)
+    rel = dest.relative_to(REPO) if dest.is_relative_to(REPO) else dest
+    print(f"wrote {rel} ({mode}, {im.size[0]}×{im.size[1]})")
 
 
 def gamut_report(path: Path) -> int:
-    """Return 0 if every opaque pixel is on the ink–paper line or is an accent."""
+    """Return 0 if every opaque non-accent pixel is neutral grey (R=G=B)."""
     im = Image.open(path).convert("RGBA")
-    arr = np.array(im, dtype=np.float64)
+    arr = np.array(im, dtype=np.int16)
     rgb, a = arr[..., :3], arr[..., 3]
     opaque = a > 16
-    # Distance from the ink–paper segment.
-    v = PAPER - INK
-    denom = float(np.dot(v, v))
-    rel = rgb - INK
-    t = np.clip((rel @ v) / denom, 0, 1)
-    proj = INK + t[..., None] * v
-    dist = np.linalg.norm(rgb - proj, axis=-1)
-    accent = accent_mask(rgb)
-    off = opaque & (~accent) & (dist > 1.5)
+    spread = rgb.max(axis=-1) - rgb.min(axis=-1)
+    accent = accent_mask(rgb.astype(np.float64))
+    off = opaque & (~accent) & (spread > 1)
     n_off = int(off.sum())
     n = int(opaque.sum())
-    max_d = float(dist[opaque].max()) if n else 0.0
-    # HSV saturation is not expected to be ~0: paper is warm, ink is cool.
-    print(f"{path}: {n} opaque, max duotone distance {max_d:.3f}, off-gamut {n_off}")
+    max_spread = int(spread[opaque].max()) if n else 0
+    print(f"{path}: {n} opaque, max R/G/B spread {max_spread}, off-neutral {n_off}")
     return 1 if n_off else 0
+
+
+def resolve_originals(src_root: Path | None) -> Path:
+    root = Path(src_root) if src_root else ORIGINALS
+    if not root.is_dir():
+        raise SystemExit(f"originals folder not found: {root}")
+    return root
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -216,8 +262,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("src", nargs="?", type=Path, help="source image")
     p.add_argument("-o", "--output", type=Path, help="destination PNG")
     p.add_argument("--mode", choices=("treat", "share"), default="treat")
+    p.add_argument(
+        "--src-dir",
+        type=Path,
+        default=ORIGINALS,
+        help=f"folder of untreated originals (default: {ORIGINALS})",
+    )
     p.add_argument("--all", action="store_true", help="run the locked job list")
-    p.add_argument("--check", nargs="+", type=Path, help="report duotone-gamut errors")
+    p.add_argument("--check", nargs="+", type=Path, help="report non-neutral pixels")
     args = p.parse_args(argv)
 
     if args.check:
@@ -227,11 +279,13 @@ def main(argv: list[str] | None = None) -> int:
         return status
 
     if args.all:
-        for mode, src, dest in JOBS:
+        root = resolve_originals(args.src_dir)
+        for mode, rel, dest, gravity in JOBS:
+            src = root / rel
             if not src.is_file():
                 print(f"missing source: {src}", file=sys.stderr)
                 return 2
-            treat_image(src, dest, mode)
+            treat_image(src, dest, mode, gravity)
         return 0
 
     if not args.src or not args.output:
