@@ -1,51 +1,42 @@
 # Chamuka Labs
 
-> Chamuka Labs is an applied AI lab: we ship AI-native products, put research into practice, and build tools for AI agents.
+> We’re a small group of researchers looking for new ways to work with AI. We build each idea, then use it ourselves.
 
-Software for people. Infrastructure for agents. We build AI-native products and the systems that let agents do useful work, safely and reliably.
+DrawIt is the one we’ve spent the most time on. Play, FormIt and Waypoint follow.
 
 Website: https://chamuka-labs.github.io/
-Organization: https://github.com/chamuka-labs
-License: Apache-2.0 (Plane's forked upstream crates are MIT AND Apache-2.0)
-Work and general: dev@chamuka.ai
-Security and conduct: security@chamuka.ai
-Brand system: Daybreak (https://github.com/chamuka-labs/chamuka-design)
 
-Work with us: we work with teams developing AI-native products, bringing agents into existing workflows, and solving hard engineering problems around agent execution and integration. Email dev@chamuka.ai.
+## DrawIt
 
-## Featured product: DrawIt
+- [DrawIt](https://chamuka-labs.github.io/#drawit): A canvas you can talk to. You describe a diagram in the chat, and an agent draws it. Then you move the boxes yourself. Its line is ‘From thoughts to form.’ Coming soon as open source. There is no public repository yet.
 
-- DrawIt: A visual workspace where people and AI agents create and refine diagrams together. AI-assisted visual design: describe a diagram in chat, the agent builds it on the canvas, then you refine it by hand; works with a local or a cloud agent. From thoughts to form. Status: coming soon as open source. No public repository yet.
+## Play
 
-## Agent infrastructure
+- [Play](https://chamuka-labs.github.io/#play): For kids who want to make a game in ordinary words. You pick a kind of game and describe it. An agent called Mishi builds it, then plays it in a real browser and tries to fix bugs. You can then ask for changes. The first version is just the playground. Learning tools and sharing are still to come. If Mishi is interrupted, the unfinished game stays on the device, marked not finished. No sign-up. Games stay in the browser. Repo coming soon.
 
-Agents need somewhere to run, a controlled way to access services, and secure access to the resources they use. Separate open-source projects, grouped by what they do.
+## FormIt
 
-- [Vmette](https://github.com/chamuka-labs/chamuka-vmette): A hardware-isolated, disposable Linux VM for running coding agents on macOS. Docs: https://chamuka-labs.github.io/chamuka-vmette/
-- [Plane](https://github.com/chamuka-labs/chamuka-plane): Short-lived container sandboxes for agents, with tiered isolation. Status: In development.
-- [Agent Run](https://github.com/chamuka-labs/chamuka-agent-run): An unattended runner for Claude Code sessions, with rate-limit retry and verify-fix loops.
-- [Skills](https://github.com/chamuka-labs/chamuka-skills): Reusable skills and reference guides for Claude Code.
-- [Conduit](https://github.com/chamuka-labs/chamuka-conduit): A declarative action layer that lets agents call third-party services over REST and MCP.
-- [CredVault](https://github.com/chamuka-labs/chamuka-credvault): A multi-tenant credential vault for apps and agents that act on behalf of many users.
+- [FormIt](https://chamuka-labs.github.io/#formit): A form builder. You make a survey, share a link, and collect the answers. The builder asks for a login, so it is not pictured here. Status: experiment. [The code is on GitHub](https://github.com/chamuka-labs/chamuka-formit).
 
-## Other work
+## Waypoint
 
-Products, experiments and open-source infrastructure from the lab. Each project has a clear status and a link to its code, documentation or demonstration.
+- [Waypoint](https://chamuka-labs.github.io/#waypoint): A desktop app for career research. You put in your experience and what you want next. A local coding agent looks at public sources, and a structured model comments on fit. You read the evidence before you use any of it. The app does not apply for you, and it does not contact anyone. This is an early version. Model judgments can be wrong even when the data looks well formed. Review everything before you send it. [Code on GitHub](https://github.com/chamuka-labs/chamuka-waypoint). [Site](https://chamuka-labs.github.io/chamuka-waypoint/).
 
-- [FormIt](https://github.com/chamuka-labs/chamuka-formit): A form builder for creating surveys and questionnaires and collecting responses. Status: Experiment. Demo: https://chamuka-formit.vercel.app
-- [Waypoint](https://github.com/chamuka-labs/chamuka-waypoint): A desktop workspace for evidence-led career research. Status: Experiment. Site: https://chamuka-labs.github.io/chamuka-waypoint/
+## Tools we use to run agents
 
-## Approach
+These were built alongside the experiments, including DrawIt.
 
-Research through engineering. We start with problems, not technology demonstrations, and favour working software, clear technical decisions and measurable behaviour.
+- [Vmette](https://chamuka-labs.github.io/#alongside): A disposable Linux VM on a Mac, with its own kernel. There’s an open issue about VMs running out of memory at 400MB. That’s still rough. [GitHub](https://github.com/chamuka-labs/chamuka-vmette)
+- [Plane](https://chamuka-labs.github.io/#alongside): Short-lived container sandboxes for agents, with tiered isolation. Still in development. Licence: Apache-2.0 and MIT. [GitHub](https://github.com/chamuka-labs/chamuka-plane)
+- [Conduit](https://chamuka-labs.github.io/#alongside): A way for agents to call other services over REST and MCP. [GitHub](https://github.com/chamuka-labs/chamuka-conduit)
+- [Agent Run](https://chamuka-labs.github.io/#alongside): An unattended runner for Claude Code sessions, with rate-limit retry and verify-fix loops. [GitHub](https://github.com/chamuka-labs/chamuka-agent-run)
+- [Skills](https://chamuka-labs.github.io/#alongside): Reusable skills and reference guides for Claude Code. [GitHub](https://github.com/chamuka-labs/chamuka-skills)
+- [CredVault](https://chamuka-labs.github.io/#alongside): A multi-tenant credential vault for apps and agents that act on behalf of many users. [GitHub](https://github.com/chamuka-labs/chamuka-credvault)
 
-- Build to learn: test ideas in running systems.
-- Engineer for reality: account for security, performance and failure.
-- Keep people involved: make behaviour inspectable and controllable.
-- Share what works: publish reusable code and document limitations.
+## Contact
+
+- [If you want to talk about this work](https://chamuka-labs.github.io/#contact): Email [dev@chamuka.ai](mailto:dev@chamuka.ai). Security and conduct: [security@chamuka.ai](mailto:security@chamuka.ai). Public work is Apache-2.0. Other code is in the [Chamuka Labs GitHub organisation](https://github.com/chamuka-labs).
 
 ## Optional
 
-- [Full descriptions](https://chamuka-labs.github.io/llms-full.txt)
-- [Voice](https://github.com/chamuka-labs/chamuka-design/blob/main/brand/docs/voice.md)
-- [Daybreak llms.txt](https://github.com/chamuka-labs/chamuka-design/blob/main/llms.txt)
+- [Full text](https://chamuka-labs.github.io/llms-full.txt)
