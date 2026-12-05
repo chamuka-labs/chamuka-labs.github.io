@@ -11,12 +11,23 @@ The page is an ink notebook: blue-black ink on paper, with ember used only as a 
 - `site.css` holds all page styles.
 - `assets/fonts/` holds the self-hosted type: Fraunces (headings), Newsreader (text) and Caveat (notes and nav). Each family is a Latin and Latin Extended variable woff2 from Fontsource, with its SIL Open Font License text beside it (`OFL.txt`).
 - `assets/ink/sketches/` holds the hand-drawn pen marks (underline, rules and arrows), generated with perfect-freehand. The page draws them as CSS masks, so they take the ink and ember colours of the current theme.
-- `assets/ink/captures/` holds the three pictures. The DrawIt image is a blue-black ink treatment of a mid-edit still from the editor, and the page says so. The Play and Waypoint images are unaltered captures.
+- `assets/ink/captures/` holds the three pictures. Each is an ink-on-paper treatment of a screenshot, baked by `tools/ink-treat.py` from the originals in `source/captures/`. The page captions say so. See `tools/IMAGE-TREATMENT.md`.
 - `vendor/daybreak-v2.css` is the Daybreak v2 token file, copied from `brand/daybreak-v2/tokens.css` in [chamuka-design](https://github.com/chamuka-labs/chamuka-design). Its web-font rules are not used here.
 - The lockup and mark come from `brand/svg`: `assets/v2/` (dark) and `assets/v2/light/` (light).
-- `og-image.png` is the 1200 by 630 social image, set in Fraunces, Newsreader and Caveat on paper.
+- `og-image.png` is the 1200 by 630 social image, set in Fraunces, Newsreader and Caveat on paper. It is regenerated with `tools/ink-treat.py --mode share` so it shares the same paper grain; the ember mark is left as a brand accent. The untreated typographic original is in `source/og/`.
+
+## Image treatment
+
+Every picture on the page uses one treatment, documented in `tools/IMAGE-TREATMENT.md` and applied by `tools/ink-treat.py`.
+
+```
+python3 tools/ink-treat.py --all
+```
+
+Originals live in `source/` so they are not linked from the page. Night keeps the light prints on the dark page; there is no CSS filter on the images.
 
 ## Agent and search files
+
 
 - `llms.txt` and `llms-full.txt`: a plain-text catalogue of the lab and its public repositories
 - `robots.txt` and `sitemap.xml`

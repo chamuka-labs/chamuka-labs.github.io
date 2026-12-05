@@ -298,11 +298,16 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
 .print {
   margin: 1.4rem 0 0.55rem;
   max-width: 40rem;
+  /* Side padding absorbs the ±0.8deg tilt so corners stay in the viewport. */
+  padding: 0.55rem 0.7rem;
 }
-.print.tilt { transform: rotate(-0.8deg); transform-origin: left center; }
+/* Alternating tilt: DrawIt and Waypoint −0.8deg, Play +0.8deg. */
+.print.tilt { transform: rotate(-0.8deg); transform-origin: center center; }
+.print.tilt-r { transform: rotate(0.8deg); transform-origin: center center; }
 .print img {
   width: 100%;
   border: 0;
+  box-shadow: none;
   background: var(--paper-2);
   outline: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
 }
@@ -317,7 +322,6 @@ p a:hover, li a:hover { text-decoration-color: var(--ember); }
 }
 .print .arrow { width: 4.6rem; height: 1.6rem; flex: none; margin-top: 0.15rem; }
 .print-sm { max-width: 26rem; }
-.print-sm.tilt-r { transform: rotate(1.05deg); }
 
 .alongside, .contact { margin-top: 2.4rem; }
 .alongside h2, .contact h2 { margin-bottom: 0.85rem; }
