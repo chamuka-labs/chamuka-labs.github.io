@@ -1,9 +1,0 @@
-/* Daybreak v2 web fonts. Latin woff2 from Fontsource:
-   @fontsource-variable/archivo 5.3.0 (wdth+wght axes), @fontsource/ibm-plex-sans 5.2.8, @fontsource/ibm-plex-mono 5.2.7.
-   All SIL OFL 1.1 — see *-OFL.txt. */
-@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(./files/archivo-latin-wdth-normal.woff2) format('woff2-variations'),url(./files/archivo-latin-wdth-normal.woff2) format('woff2');}
-@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(./files/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
-@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(./files/ibm-plex-sans-latin-500-normal.woff2) format('woff2');}
-@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(./files/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(./files/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url(./files/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
