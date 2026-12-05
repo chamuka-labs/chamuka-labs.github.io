@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Bake a single neutral-grey ink treatment into site images.
+"""Bake a single ink treatment into site images.
 
 Every picture on the page uses this script, with the same parameters, so
 new images match the ones already on the site.
 
-Originals are kept outside the repo, at /workspace/site-assets-originals
-on the Design box. They are not deployed. The same files once lived in
-source/ and remain in git history (history was not rewritten).
+Tone is selected with --tone (default ink-paper): luma is mapped onto
+ink #1B2333 to paper #F2EAD9, or onto neutral #1A1A1A to #EDEDED.
+Everything else — crop, sketch, grain, originals path — stays the same.
+
+Originals are kept outside the repo (see ORIGINALS in this file). They
+are not deployed. The same files once lived in source/ and remain in
+git history (history was not rewritten).
 
 Usage:
   python3 tools/ink-treat.py --all
-  python3 tools/ink-treat.py /workspace/site-assets-originals/captures/play-home.png -o assets/ink/captures/play-home.png
-  python3 tools/ink-treat.py /workspace/site-assets-originals/og/og-image.png -o og-image.png --mode share
+  python3 tools/ink-treat.py --all --tone ink-paper
   python3 tools/ink-treat.py --check assets/ink/captures/play-home.png
 
 Requires Python 3 with Pillow and NumPy (the versions on the Design box
@@ -31,11 +34,18 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-# Strict neutral grey (R=G=B). No warm or blue cast.
-# Near-black #1A1A1A sits close to the page ink in weight; light grey
-# #EDEDED sits on the paper without matching the paper's warm hue.
-BLACK = np.array([0x1A, 0x1A, 0x1A], dtype=np.float64)
-WHITE = np.array([0xED, 0xED, 0xED], dtype=np.float64)
+# Named tone ramps. Default is ink-paper (the site's ink and paper).
+TONES = {
+    "ink-paper": (
+        np.array([0x1B, 0x23, 0x33], dtype=np.float64),  # ink
+        np.array([0xF2, 0xEA, 0xD9], dtype=np.float64),  # paper
+    ),
+    "neutral": (
+        np.array([0x1A, 0x1A, 0x1A], dtype=np.float64),
+        np.array([0xED, 0xED, 0xED], dtype=np.float64),
+    ),
+}
+DEFAULT_TONE = "ink-paper"
 
 # Brand accents left untouched in share-card mode only (logo dot, gold).
 EMBER = np.array([0xE2, 0x4E, 0x1B], dtype=np.float64)
@@ -56,8 +66,7 @@ PALETTE_STEPS = 160
 
 # Page captures are cropped or letterboxed to this 16:10 frame, never distorted.
 OUTPUT_SIZE = (1600, 1000)
-# Letterbox fill is the treatment white point (neutral, not warm paper).
-LETTERBOX = tuple(int(x) for x in WHITE)
+# Letterbox fill follows the selected tone's light point (set in treat_image).
 
 REPO = Path(__file__).resolve().parent.parent
 ORIGINALS = Path("/workspace/site-assets-originals")
@@ -180,16 +189,16 @@ def apply_luma_treatment(t: np.ndarray, mode: str) -> np.ndarray:
     return t
 
 
-def map_grey(t: np.ndarray) -> np.ndarray:
-    return BLACK * (1 - t[..., None]) + WHITE * t[..., None]
+def map_tone(t: np.ndarray, dark: np.ndarray, light: np.ndarray) -> np.ndarray:
+    return dark * (1 - t[..., None]) + light * t[..., None]
 
 
-def to_palette_png(rgb: np.ndarray, accents: np.ndarray | None) -> Image.Image:
-    """Quantise onto the neutral-grey ramp (plus ember/gold if present)."""
+def to_palette_png(rgb: np.ndarray, dark: np.ndarray, light: np.ndarray, accents: np.ndarray | None) -> Image.Image:
+    """Quantise onto the selected tone ramp (plus ember/gold if present)."""
     steps = PALETTE_STEPS
     palette = []
     for i in range(steps):
-        c = BLACK * (1 - i / (steps - 1)) + WHITE * (i / (steps - 1))
+        c = dark * (1 - i / (steps - 1)) + light * (i / (steps - 1))
         palette.extend(int(round(x)) for x in c)
     extra = []
     if accents is not None and accents.any():
@@ -207,46 +216,59 @@ def to_palette_png(rgb: np.ndarray, accents: np.ndarray | None) -> Image.Image:
     return q
 
 
-def treat_image(src: Path, dest: Path, mode: str, gravity: str | None = "center") -> None:
+def treat_image(
+    src: Path,
+    dest: Path,
+    mode: str,
+    gravity: str | None = "center",
+    tone: str = DEFAULT_TONE,
+) -> None:
     if mode not in ("treat", "share"):
         raise ValueError(f"unknown mode {mode!r}")
+    if tone not in TONES:
+        raise ValueError(f"unknown tone {tone!r}")
+    dark, light = TONES[tone]
     im = Image.open(src).convert("RGB")
     if mode == "treat":
         im = fit_frame(im, OUTPUT_SIZE, gravity or "center")
     rgb = np.array(im, dtype=np.float64)
     dest.parent.mkdir(parents=True, exist_ok=True)
+    # Share follows the same tone ramp and grain as the page images, as in
+    # the first ink treatment, but skips crop, posterise, halftone and edges
+    # so type stays crisp. Ember and gold on the lockup are restored.
+    t = apply_luma_treatment(luma(rgb) / 255.0, mode)
+    out = map_tone(t, dark, light)
+    accents = None
     if mode == "share":
-        # Neutral grain only: type stays crisp on the original paper,
-        # logo accents are restored unshifted. No posterise, remapping or crop.
-        g = tile_grain(rgb.shape[0], rgb.shape[1]) * GRAIN_AMPLITUDE * 255.0
-        out = np.clip(rgb + g[..., None], 0, 255)
         mask = accent_mask(rgb)
         if mask.any():
             out[mask] = rgb[mask]
-        img = Image.fromarray(np.round(out).astype(np.uint8), "RGB")
-        img.save(dest, optimize=True)
-    else:
-        t = apply_luma_treatment(luma(rgb) / 255.0, mode)
-        out = map_grey(t)
-        q = to_palette_png(out, None)
-        q.save(dest, optimize=True)
+            accents = mask
+    q = to_palette_png(out, dark, light, accents)
+    q.save(dest, optimize=True)
     rel = dest.relative_to(REPO) if dest.is_relative_to(REPO) else dest
-    print(f"wrote {rel} ({mode}, {im.size[0]}×{im.size[1]})")
+    print(f"wrote {rel} ({mode}, tone={tone}, {im.size[0]}×{im.size[1]})")
 
 
-def gamut_report(path: Path) -> int:
-    """Return 0 if every opaque non-accent pixel is neutral grey (R=G=B)."""
+def gamut_report(path: Path, tone: str = DEFAULT_TONE) -> int:
+    """Return 0 if every opaque non-accent pixel lies on the tone ramp."""
+    dark, light = TONES[tone]
     im = Image.open(path).convert("RGBA")
-    arr = np.array(im, dtype=np.int16)
+    arr = np.array(im, dtype=np.float64)
     rgb, a = arr[..., :3], arr[..., 3]
     opaque = a > 16
-    spread = rgb.max(axis=-1) - rgb.min(axis=-1)
-    accent = accent_mask(rgb.astype(np.float64))
-    off = opaque & (~accent) & (spread > 1)
+    v = light - dark
+    denom = float(np.dot(v, v))
+    rel = rgb - dark
+    tt = np.clip((rel @ v) / denom, 0, 1)
+    proj = dark + tt[..., None] * v
+    dist = np.linalg.norm(rgb - proj, axis=-1)
+    accent = accent_mask(rgb)
+    off = opaque & (~accent) & (dist > 1.5)
     n_off = int(off.sum())
     n = int(opaque.sum())
-    max_spread = int(spread[opaque].max()) if n else 0
-    print(f"{path}: {n} opaque, max R/G/B spread {max_spread}, off-neutral {n_off}")
+    max_d = float(dist[opaque].max()) if n else 0.0
+    print(f"{path}: {n} opaque, tone={tone}, max ramp distance {max_d:.3f}, off-ramp {n_off}")
     return 1 if n_off else 0
 
 
@@ -263,19 +285,25 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-o", "--output", type=Path, help="destination PNG")
     p.add_argument("--mode", choices=("treat", "share"), default="treat")
     p.add_argument(
+        "--tone",
+        choices=tuple(TONES),
+        default=DEFAULT_TONE,
+        help="tone ramp: ink-paper (default) or neutral",
+    )
+    p.add_argument(
         "--src-dir",
         type=Path,
         default=ORIGINALS,
-        help=f"folder of untreated originals (default: {ORIGINALS})",
+        help="folder of untreated originals",
     )
     p.add_argument("--all", action="store_true", help="run the locked job list")
-    p.add_argument("--check", nargs="+", type=Path, help="report non-neutral pixels")
+    p.add_argument("--check", nargs="+", type=Path, help="report pixels off the tone ramp")
     args = p.parse_args(argv)
 
     if args.check:
         status = 0
         for path in args.check:
-            status |= gamut_report(path)
+            status |= gamut_report(path, args.tone)
         return status
 
     if args.all:
@@ -285,12 +313,12 @@ def main(argv: list[str] | None = None) -> int:
             if not src.is_file():
                 print(f"missing source: {src}", file=sys.stderr)
                 return 2
-            treat_image(src, dest, mode, gravity)
+            treat_image(src, dest, mode, gravity, args.tone)
         return 0
 
     if not args.src or not args.output:
         p.error("provide SRC and -o DEST, or --all, or --check")
-    treat_image(args.src, args.output, args.mode)
+    treat_image(args.src, args.output, args.mode, tone=args.tone)
     return 0
 
 
