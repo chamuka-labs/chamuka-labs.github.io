@@ -1,81 +1,48 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found · Chamuka Labs</title>
   <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F2EAD9">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#231F20">
   <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("db-theme");
-        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
-        else document.documentElement.setAttribute("data-theme", "light");
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", t === "dark" ? "#141A24" : "#F2EAD9");
-      } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
-    })();
+    /* Apply a saved theme before first paint. Default is dark, the brand ground. */
+    (function (r) {
+      var t; try { t = localStorage.getItem("chamuka-theme"); } catch (e) {}
+      t = t === "light" ? "light" : "dark";
+      r.setAttribute("data-theme", t);
+      document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#231F20" : "#F9F9F9";
+      /* The scroll build runs only with script and without a reduced-motion preference. */
+      if (window.matchMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches) r.classList.add("live");
+    })(document.documentElement);
   </script>
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon-32.svg">
-  <link rel="preload" href="/assets/fonts/fraunces/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/newsreader/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/vendor/daybreak-v2.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+  <link rel="preload" href="/assets/fonts/clear-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/clear-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/vendor/chamuka-tokens.css">
   <link rel="stylesheet" href="/site.css">
 </head>
-
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Chamuka Labs home">
+      <img class="only-dark" src="/assets/brand/lockup-horizontal-on-dark.svg" alt="" width="171" height="35"><img class="only-light" src="/assets/brand/lockup-horizontal.svg" alt="" width="171" height="35">
+    </a>
+    <button class="theme-toggle" type="button" hidden>Light</button>
+  </header>
 
-  <svg class="ink-defs" aria-hidden="true" focusable="false" width="0" height="0">
-    <defs>
-      <filter id="ink-bleed-type" x="-3%" y="-10%" width="106%" height="120%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="9" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="0.65" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-
-  <div class="page">
-    <header class="top">
-      <a class="brand" href="/" aria-label="Chamuka Labs home">
-        <img class="only-dark" src="/assets/v2/lockup-horizontal-dark.svg" alt="Chamuka Labs" width="197" height="40"><img class="only-light" src="/assets/v2/light/lockup-horizontal-light.svg" alt="Chamuka Labs" width="197" height="40">
-      </a>
-      <button class="theme-toggle" type="button" hidden>Night</button>
-    </header>
-
-    <main id="main">
-      <section class="lede" aria-labelledby="nf-heading">
-        <h1 id="nf-heading" class="ink-display">Page not found.</h1>
+  <main id="main">
+    <section class="hero" aria-labelledby="nf-heading">
+      <div class="hero-mark"><svg class="mark" viewBox="0 0 102.363 98.591" aria-hidden="true"><path class="green" d="M56.294 90.563L55.207 91.362C55.106 91.429 55.008 91.5 54.915 91.577C54.103 92.231 53.576 93.183 53.456 94.223C53.399 94.706 53.432 95.208 53.566 95.709C53.975 97.234 55.217 98.314 56.67 98.591L46.876 97.498L13.85 93.811L12.412 93.65L12.184 93.624C10.653 93.405 9.325 92.3 8.899 90.713C8.505 89.241 8.989 87.741 10.03 86.771L10.762 86.23C11.054 86.062 11.373 85.928 11.715 85.837C12.056 85.745 12.401 85.701 12.739 85.7L13.623 85.8L17.451 86.226L23.262 86.876L56.294 90.563Z"/><path class="green" d="M98.685 70.896L97.697 71.627L70.916 91.361L62.933 97.244L62.919 97.254L62.594 97.494L62.573 97.508C62.229 97.735 61.843 97.911 61.423 98.023C61.032 98.128 60.638 98.17 60.253 98.157C60.052 98.151 59.851 98.128 59.654 98.091L59.651 98.09C58.198 97.813 56.956 96.734 56.547 95.208C56.413 94.707 56.38 94.205 56.437 93.722C56.557 92.682 57.084 91.73 57.897 91.076L58.189 90.861L59.275 90.062L86.074 70.33L86.075 70.33L91.896 70.98L95.731 71.406L95.733 71.407C95.997 71.466 96.27 71.497 96.545 71.498L96.548 71.498C96.897 71.502 97.253 71.458 97.608 71.363C97.998 71.258 98.36 71.1 98.685 70.896Z"/><path class="green" d="M99.63 64.425C100.039 65.952 99.504 67.508 98.38 68.475L98.368 68.485L97.912 68.822L97.906 68.825L97.905 68.826L97.899 68.829L97.892 68.834C97.567 69.038 97.205 69.196 96.815 69.301C96.461 69.396 96.104 69.44 95.755 69.437L95.752 69.436L94.94 69.345L94.938 69.344L91.103 68.918L85.282 68.268L85.281 68.268L52.235 64.58L53.315 63.782L53.323 63.775L53.332 63.769C53.43 63.705 53.524 63.636 53.614 63.562L53.627 63.554L53.628 63.552C54.435 62.896 54.959 61.941 55.074 60.905C55.13 60.423 55.096 59.926 54.964 59.43C54.552 57.894 53.295 56.808 51.827 56.542L61.65 57.642L94.691 61.339L95.912 61.476L95.915 61.475L96.535 61.544L96.551 61.546C97.994 61.832 99.224 62.909 99.63 64.425Z"/><path class="green" d="M52.127 59.575C52.26 60.071 52.293 60.568 52.237 61.049C52.122 62.086 51.598 63.041 50.792 63.696L50.791 63.698L50.778 63.707L50.495 63.914L50.487 63.92L50.479 63.927L49.398 64.724L49.397 64.725L22.614 84.458L16.803 83.808L12.975 83.382L12.09 83.282C11.753 83.283 11.408 83.327 11.066 83.418C10.724 83.51 10.405 83.644 10.114 83.812L10.995 83.161L37.725 63.421L45.588 57.675L45.593 57.67L46.312 57.145L46.315 57.144C46.602 56.98 46.917 56.849 47.251 56.76C47.649 56.653 48.05 56.611 48.441 56.626L48.444 56.627L48.985 56.687L48.99 56.687C50.459 56.953 51.715 58.038 52.127 59.575Z"/><path class="blue" d="M41.624 56.195L37.214 59.458L8.62 80.617L7.914 81.14L7.313 81.586C7 81.774 6.657 81.923 6.287 82.022C4.163 82.591 1.98 81.331 1.411 79.207C1.247 78.595 1.236 77.98 1.351 77.399C1.42 77.054 1.533 76.723 1.689 76.411C1.916 75.951 2.232 75.535 2.623 75.19L3.173 74.783L7.311 71.722L13.131 67.415L35.008 51.225L35.705 53.826C35.839 54.326 36.062 54.778 36.355 55.169C37.299 56.441 38.957 57.076 40.581 56.641C40.959 56.54 41.308 56.388 41.624 56.195Z"/><path class="blue" d="M55.463 52.486L60.914 53.107L96.256 57.134L97.129 57.234L97.873 57.319C98.238 57.326 98.609 57.283 98.979 57.184C101.103 56.615 102.363 54.432 101.794 52.308C101.63 51.696 101.333 51.158 100.942 50.713C100.71 50.449 100.447 50.218 100.155 50.026C99.729 49.741 99.247 49.539 98.736 49.436L98.056 49.358L92.943 48.777L85.749 47.956L58.707 44.874L59.404 47.475C59.538 47.975 59.571 48.478 59.513 48.963C59.332 50.537 58.213 51.916 56.589 52.351C56.212 52.452 55.833 52.495 55.463 52.486Z"/><path class="blue" d="M33.398 7.549L44.659 49.577C45.063 51.082 44.547 52.618 43.454 53.587L42.893 54.003L42.891 54.004L42.887 54.007C42.571 54.2 42.222 54.351 41.844 54.453C40.22 54.888 38.562 54.253 37.618 52.98C37.325 52.589 37.102 52.138 36.968 51.637L29.086 22.22L31.394 15.465L33.209 10.151L33.408 9.57L33.41 9.564C33.575 8.924 33.582 8.234 33.398 7.549Z"/><path class="blue" d="M38.264 6.245L49.525 48.273C49.929 49.778 51.143 50.85 52.574 51.143L53.268 51.223L53.27 51.223L53.275 51.223C53.645 51.232 54.024 51.189 54.401 51.088C56.025 50.653 57.144 49.274 57.325 47.7C57.383 47.214 57.35 46.712 57.216 46.212L49.334 16.794L43.957 12.098L39.728 8.404L39.265 8L39.261 7.996C38.798 7.524 38.448 6.93 38.264 6.245Z"/><path class="blue" d="M30.445 8.032C30.629 8.717 30.622 9.407 30.457 10.047L30.455 10.053L30.256 10.634L28.441 15.948L26.133 22.703L11.441 65.71L5.621 70.017L1.483 73.077L0.933 73.485C0.542 73.829 0.226 74.245 -0 74.706L0.241 73.996L22.455 8.976L22.701 8.255L22.703 8.25L23.015 7.337L23.017 7.328C23.502 6.323 24.407 5.528 25.569 5.217C27.693 4.648 29.876 5.91 30.445 8.032Z"/><path class="blue" d="M41.063 5.187C41.247 5.872 41.597 6.466 42.06 6.938L42.064 6.942L42.527 7.346L46.756 11.04L52.133 15.736L86.36 45.635L93.554 46.455L98.667 47.037L99.347 47.115C99.858 47.218 100.34 47.42 100.766 47.705L100.203 47.212L48.455 2.009L47.881 1.508L47.877 1.505L47.15 0.87L47.144 0.863C46.221 0.236 45.04 -0 43.878 0.311C41.754 0.88 40.494 3.065 41.063 5.187Z"/></svg></div>
+      <div class="hero-copy">
+        <h1 id="nf-heading">This page isn’t here.</h1>
         <p><a href="/">Back to Chamuka Labs</a></p>
-      </section>
-    </main>
-  </div>
-  <script>
-    (function () {
-      var btn = document.querySelector(".theme-toggle");
-      if (!btn) return;
-      var root = document.documentElement;
-      var meta = document.querySelector('meta[name="theme-color"]');
-      function apply(mode) {
-        root.setAttribute("data-theme", mode);
-        if (meta) meta.setAttribute("content", mode === "dark" ? "#141A24" : "#F2EAD9");
-        btn.setAttribute("data-mode", mode);
-        btn.textContent = mode === "dark" ? "Day" : "Night";
-        btn.setAttribute("aria-label", mode === "dark" ? "Switch to day (light) theme" : "Switch to night (dark) theme");
-      }
-      apply(root.getAttribute("data-theme") || "light");
-      btn.hidden = false;
-      btn.addEventListener("click", function () {
-        var next = (root.getAttribute("data-theme") === "dark") ? "light" : "dark";
-        try { localStorage.setItem("db-theme", next); } catch (e) {}
-        apply(next);
-      });
-    })();
-  </script>
+      </div>
+    </section>
+  </main>
+  <script src="/site.js" defer></script>
 </body>
 </html>

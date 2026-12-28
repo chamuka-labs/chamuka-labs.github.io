@@ -1,6 +1,6 @@
 # Chamuka Labs
 
-> We’re a small group of researchers looking for new ways to work with AI. We build each idea, then use it ourselves.
+> Chamuka Labs is a small group of researchers looking for new ways to work with AI. We build each idea, then use it ourselves.
 
 DrawIt is the one we’ve spent the most time on. Play, FormIt and Waypoint follow.
 
@@ -26,12 +26,12 @@ Website: https://chamuka-labs.github.io/
 
 These were built alongside the experiments, including DrawIt.
 
-- [Vmette](https://chamuka-labs.github.io/#alongside): A disposable Linux VM on a Mac, with its own kernel. There’s an open issue about VMs running out of memory at 400MB. That’s still rough. [GitHub](https://github.com/chamuka-labs/chamuka-vmette)
-- [Plane](https://chamuka-labs.github.io/#alongside): Short-lived container sandboxes for agents, with tiered isolation. Still in development. Licence: Apache-2.0 and MIT. [GitHub](https://github.com/chamuka-labs/chamuka-plane)
-- [Conduit](https://chamuka-labs.github.io/#alongside): A way for agents to call other services over REST and MCP. [GitHub](https://github.com/chamuka-labs/chamuka-conduit)
-- [Agent Run](https://chamuka-labs.github.io/#alongside): An unattended runner for Claude Code sessions, with rate-limit retry and verify-fix loops. [GitHub](https://github.com/chamuka-labs/chamuka-agent-run)
-- [Skills](https://chamuka-labs.github.io/#alongside): Reusable skills and reference guides for Claude Code. [GitHub](https://github.com/chamuka-labs/chamuka-skills)
-- [CredVault](https://chamuka-labs.github.io/#alongside): A multi-tenant credential vault for apps and agents that act on behalf of many users. [GitHub](https://github.com/chamuka-labs/chamuka-credvault)
+- [Vmette](https://chamuka-labs.github.io/#vmette): A disposable Linux VM on a Mac, with its own kernel. There’s an open issue about VMs running out of memory at 400MB. That’s still rough. [GitHub](https://github.com/chamuka-labs/chamuka-vmette)
+- [Plane](https://chamuka-labs.github.io/#plane): Short-lived container sandboxes for agents, with tiered isolation. Still in development. Licence: Apache-2.0 and MIT. [GitHub](https://github.com/chamuka-labs/chamuka-plane)
+- [Conduit](https://chamuka-labs.github.io/#conduit): A way for agents to call other services over REST and MCP. [GitHub](https://github.com/chamuka-labs/chamuka-conduit)
+- [Agent Run](https://chamuka-labs.github.io/#agent-run): An unattended runner for Claude Code sessions, with rate-limit retry and verify-fix loops. [GitHub](https://github.com/chamuka-labs/chamuka-agent-run)
+- [Skills](https://chamuka-labs.github.io/#skills): Reusable skills and reference guides for Claude Code. [GitHub](https://github.com/chamuka-labs/chamuka-skills)
+- [CredVault](https://chamuka-labs.github.io/#credvault): A multi-tenant credential vault for apps and agents that act on behalf of many users. [GitHub](https://github.com/chamuka-labs/chamuka-credvault)
 
 ## Contact
 
