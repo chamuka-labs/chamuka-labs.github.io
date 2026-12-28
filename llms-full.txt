@@ -1,6 +1,6 @@
 # Chamuka Labs
 
-> We’re a small group of researchers looking for new ways to work with AI. We build each idea, then use it ourselves.
+> Chamuka Labs is a small group of researchers looking for new ways to work with AI. We build each idea, then use it ourselves.
 
 DrawIt is the one we’ve spent the most time on. Play, FormIt and Waypoint follow.
 
@@ -64,7 +64,7 @@ https://chamuka-labs.github.io/#waypoint
 
 These were built alongside the experiments, including DrawIt.
 
-https://chamuka-labs.github.io/#alongside
+https://chamuka-labs.github.io/#tools
 
 ### Vmette
 
