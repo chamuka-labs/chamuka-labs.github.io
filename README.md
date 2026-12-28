@@ -10,7 +10,7 @@ The Chamuka mark has ten bars: four green at the base, six blue above. The page 
 
 | Part | What happens |
 |---|---|
-| Opening | The mark is pulled apart. It gathers into the corner as an empty outline |
+| Opening | The full logo mark, whole. It is never taken apart. An empty outline appears in the corner as the page starts to move |
 | DrawIt, Play, FormIt, Waypoint | The project's bar leaves the corner, becomes the rule above its name, then sets in the base |
 | Tools | Pinned. Six blue bars drop in, one per tool, and finish the mark. This is the peak |
 | Close | The finished mark joins the wordmark. One email address |

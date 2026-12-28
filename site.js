@@ -1,5 +1,5 @@
 /* Chamuka Labs. The mark has ten bars and the page has ten projects.
-   Each project's bar leaves the small mark in the corner, becomes the rule above its name,
+   The logo at the top is always whole. A small outline waits in the corner: each project's bar leaves it, becomes the rule above its name,
    then sets. The six tools finish the mark while their section is pinned.
    Without script, or with reduced motion, site.css shows the finished page instead. */
 (function () {
@@ -48,13 +48,13 @@
     return { el: el, ghost: ghosts[i], x: x, y: y, ang: ang, len: hi - lo };
   });
 
-  var vw, vh, small, hero = $(".hero"), heroMark = $(".hero-mark"), slots = all(".slot");
+  var vw, vh, small, hero = $(".hero"), slots = all(".slot");
   var dockEl = $(".dock"), dockBars = all(".dock path");
   var tools = $(".tools"), toolsMark = $(".tools-mark"), items = all(".tools li"), icon = $(".lockup-icon"), lockup = $(".lockup");
   var drawit = $(".drawit figure"), lens = $(".lens"), steps = all(".steps span"), way = $(".waypoint"), wayFrame = $(".waypoint .frame"), wayImg = $(".waypoint img");
 
   /* Eased values. Targets come from scroll; these follow, so a mouse wheel does not judder. */
-  var now = {}, moving = false, start = null, on = -1;
+  var now = {}, moving = false, on = -1;
   function follow(key, target) {
     if (!(key in now)) now[key] = target;
     var d = target - now[key];
@@ -68,51 +68,38 @@
     el.setAttribute("transform", "matrix(" + [c, d, -d, c, x - c * b.x + d * b.y, y - d * b.x - c * b.y].map(function (v) { return v.toFixed(3); }).join(" ") + ")");
   }
 
-  function frame(t) {
+  function frame() {
     moving = false;
-    if (start === null) start = t;
-    var y = window.scrollY, i, r;
-    var intro = Math.min((t - start) / 1300, 1); if (intro < 1) moving = true;
+    var y = window.scrollY, r;
 
-    /* Where the whole mark is: hero, corner, tools, close. */
-    var gather = follow("gather", span(y, vh * 0.04, hero.offsetHeight * 0.86));
+    /* Where the mark being built is: corner, tools, close. `arrive` fades the corner outline in as soon as the page moves. */
+    var arrive = follow("arrive", span(y, hero.offsetHeight * 0.03, hero.offsetHeight * 0.16));
     var tr = tools.getBoundingClientRect(), run = tr.height - vh, tp = -tr.top / run;
     var grow = follow("grow", span(tr.top, vh * 0.75, 0));
     var cr = lockup.getBoundingClientRect();
     var land = follow("land", span(cr.top, vh * 0.98, vh * 0.42));
     var plate = vw <= 1340, dockW = plate ? 46 : 84, pad = plate ? 26 : 28;
     var dock = { x: vw - pad - dockW, y: vh - pad - dockW * IH / IW, s: dockW / IW };
-    var heroBox = box(heroMark.getBoundingClientRect());
-    var m = blend(heroBox, dock, ease(gather));
-    m = blend(m, box(toolsMark.getBoundingClientRect()), ease(grow));
-    if (!small || grow > 0) { /* the tools mark is centred in its cell */
+    var m = dock;
+    if (grow > 0) { /* the tools mark is centred in its cell */
       var h = toolsMark.getBoundingClientRect();
       var want = small ? Math.min(h.width, vh * 0.42) : Math.min(h.width, vh * 0.62), c = { s: want / IW };
       c.x = h.left + (h.width - want) / 2; c.y = small ? 84 : (vh - want * IH / IW) / 2 + 20;
       if (tr.top > 0) c.y += tr.top; if (tr.bottom < vh) c.y += tr.bottom - vh;
-      m = blend(blend(heroBox, dock, ease(gather)), c, ease(grow));
+      m = blend(dock, c, ease(grow));
     }
     m = blend(m, box(icon.getBoundingClientRect()), ease(land));
-    var cx = m.x + IW * m.s / 2, cy = m.y + IH * m.s / 2;
-    var docked = gather > 0.98 && grow < 0.02;
+    var docked = arrive > 0.98 && grow < 0.02;
     stage.classList.toggle("docked", docked);
     dockEl.classList.toggle("show", docked);
 
-    var loose = 1 - ease(gather), step = Math.floor(span(tp, 0.1, 0.88) * 6 + 0.0001); step = Math.min(step, 5);
+    var step = Math.floor(span(tp, 0.1, 0.88) * 6 + 0.0001); step = Math.min(step, 5);
 
     bars.forEach(function (b, n) {
       /* Seated position */
-      var sx = m.x + b.x * m.s, sy = m.y + b.y * m.s, s = m.s, ang = 0, op = 1;
+      var sx = m.x + b.x * m.s, sy = m.y + b.y * m.s, s = m.s, ang = 0, op;
       put(b.ghost, b, sx, sy, s, 0);
-      b.ghost.style.opacity = (1 - loose) * (land > 0.5 ? 0 : 1);
-
-      /* Hero: the mark pulled apart, drawn in on load */
-      if (loose > 0) {
-        var enter = out(clamp((intro * 1300 - n * 45) / 850)), pull = 0.42 * loose + (1 - enter) * 2.2;
-        sx += (sx - cx) * pull; sy += (sy - cy) * pull;
-        ang += (n % 2 ? 1 : -1) * (0.1 + 0.03 * n) * loose + (1 - enter) * (n % 2 ? 0.7 : -0.7);
-        op = enter;
-      }
+      b.ghost.style.opacity = arrive * (land > 0.5 ? 0 : 1);
 
       if (n < 4) {
         /* Experiments: corner to rule above the name, then back, set */
@@ -127,17 +114,14 @@
           s = mix(s, r.width / b.len, a); ang = mix(ang, turn, a);
         }
         dockBars[n].classList.toggle("set", back > 0.97);
-        op *= Math.max(loose, clamp(lift * 6));
+        op = clamp(lift * 6);
         if (a > 0 && a < 1) op *= 1 - 0.45 * Math.sin(Math.PI * a);
-        if (gather < 1 && lift === 0) op = Math.max(op * loose, 0);
       } else {
         /* Tools: each bar drops in while its name is showing */
         var k = n - 4, a0 = 0.1 + k * 0.13, drop = follow("drop" + n, span(tp, a0, a0 + 0.075));
         var d = 1 - out(drop);
-        if (gather > 0 || tp > 0) {
-          if (drop > 0 || tp > 0) { sy -= d * vh * 0.9; sx += d * vw * 0.06 * (k % 2 ? 1 : -1); ang += d * 0.9 * (k % 2 ? 1 : -1); }
-          op = Math.max(op * loose, clamp(drop * 5));
-        }
+        sy -= d * vh * 0.9; sx += d * vw * 0.06 * (k % 2 ? 1 : -1); ang += d * 0.9 * (k % 2 ? 1 : -1);
+        op = clamp(drop * 5);
       }
       b.el.style.opacity = op;
       b.el.style.visibility = op < 0.004 ? "hidden" : "visible";
